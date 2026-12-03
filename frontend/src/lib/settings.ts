@@ -13,16 +13,17 @@ export function motionAllowed(s: Settings): boolean {
   return !s.reducedMotion && !s.faint
 }
 
-export const SOUND_NAMES = ['creak', 'boing', 'whoosh', 'heartbeat', 'stamp', 'rustle', 'giggle'] as const
+export const SOUND_NAMES = ['creak', 'boing', 'whoosh', 'heartbeat', 'stamp', 'rustle', 'giggle', 'drip'] as const
 export type SoundName = (typeof SOUND_NAMES)[number]
 
-const FAINT_BLOCKED: readonly SoundName[] = ['heartbeat', 'giggle']
+/** Faint of Heart hides blood, so the drip sound goes with it. */
+const FAINT_BLOCKED: readonly SoundName[] = ['heartbeat', 'giggle', 'drip']
 
 /** Whether a sound may play under the given settings. */
 export function soundAllowed(s: Settings, name: SoundName, unlocked: boolean): boolean {
   if (!unlocked || s.muted) return false
   if (s.faint && FAINT_BLOCKED.includes(name)) return false
-  if (s.reducedMotion && name === 'whoosh') return false
+  if (s.reducedMotion && (name === 'whoosh' || name === 'drip')) return false
   return true
 }
 

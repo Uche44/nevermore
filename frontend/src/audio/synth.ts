@@ -105,4 +105,22 @@ export const EFFECTS: Record<SoundName, Effect> = {
       o.stop(at + 0.1)
     }
   },
+  drip(ctx, out, t) {
+    // Water-drop "bloop": a sine that sweeps up fast, plus a soft wet tick on impact.
+    const o = ctx.createOscillator()
+    o.type = 'sine'
+    o.frequency.setValueAtTime(380, t)
+    o.frequency.exponentialRampToValueAtTime(980, t + 0.07)
+    o.connect(env(ctx, out, t, 0.22, 0.008, 0.16))
+    o.start(t)
+    o.stop(t + 0.18)
+    const n = noise(ctx, 0.06)
+    const f = ctx.createBiquadFilter()
+    f.type = 'bandpass'
+    f.Q.value = 2
+    f.frequency.value = 1800
+    n.connect(f).connect(env(ctx, out, t, 0.08, 0.004, 0.05))
+    n.start(t)
+    n.stop(t + 0.06)
+  },
 }

@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
+import { BloodDrips } from './BloodDrips'
 
 type Variant = 'seal' | 'plaque'
 
@@ -25,6 +26,7 @@ export function Button({
   return (
     <button type="button" className={cls(variant, className)} {...rest}>
       {children}
+      {variant === 'seal' && <BloodDrips />}
     </button>
   )
 }
@@ -38,6 +40,7 @@ export function ButtonLink({
   return (
     <Link className={cls(variant, className)} {...rest}>
       {children}
+      {variant === 'seal' && <BloodDrips />}
     </Link>
   )
 }
