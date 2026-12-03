@@ -1,5 +1,5 @@
 import type { Resident } from '../../lib/schemas'
-import { Ghost } from '../Ghost'
+import { Portrait } from '../Portrait'
 
 const TEMPERAMENT_STYLE: Record<Resident['temperament'], string> = {
   hostile: 'text-blood-wet border-blood-wet',
@@ -11,7 +11,7 @@ const TEMPERAMENT_STYLE: Record<Resident['temperament'], string> = {
 export function GhostCard({ resident: r, onClose }: { resident: Resident; onClose: () => void }) {
   return (
     <section aria-label={`${r.name}, resident`} className="flex gap-4 rounded-lg border-2 border-crust bg-crypt p-4 shadow-cel">
-      <Ghost seed={r.id} temperament={r.temperament} name={r.name} size={84} />
+      <Portrait id={r.id} temperament={r.temperament} name={r.name} size={78} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-display text-lg font-semibold text-bone">{r.name}</h3>

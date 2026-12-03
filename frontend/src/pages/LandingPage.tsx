@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { sound } from '../audio/SoundManager'
 import { Button, ButtonLink } from '../components/Button'
-import { Ghost } from '../components/Ghost'
+import { Portrait } from '../components/Portrait'
 import { HouseIllustration } from '../components/HouseIllustration'
 import { PropertyCard } from '../components/PropertyCard'
 import { useSettings } from '../components/SettingsContext'
@@ -182,7 +182,7 @@ export function LandingPage() {
           <ul className="mt-10 grid list-none grid-cols-2 gap-5 p-0 md:grid-cols-4">
             {RESIDENTS.map(({ r, house, id }) => (
               <li key={r.id} className={`${panel} flex flex-col items-center p-4 text-center`}>
-                <Ghost seed={r.id} temperament={r.temperament} name={r.name} size={112} />
+                <Portrait id={r.id} temperament={r.temperament} name={r.name} size={118} />
                 <h3 className="mt-2 font-display text-lg font-semibold text-bone">{r.name}</h3>
                 <p className="font-mono text-[11px] uppercase text-smoke">{r.temperament} · {r.activeHours.label}</p>
                 <Link to={`/properties/${id}`} className="mt-2 font-body text-sm italic text-bone underline decoration-ash underline-offset-4 hover:text-blood-wet">{house}</Link>

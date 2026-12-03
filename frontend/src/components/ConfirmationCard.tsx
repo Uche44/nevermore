@@ -2,7 +2,7 @@ import { formatDateLong } from '../lib/dates'
 import type { Property, ViewingRecord } from '../lib/schemas'
 import { BloodDripTrim } from './BloodDripTrim'
 import { ButtonLink } from './Button'
-import { Ghost } from './Ghost'
+import { Portrait } from './Portrait'
 
 export function ConfirmationCard({ booking, property }: { booking: ViewingRecord; property: Property | undefined }) {
   const greeter = property?.residents.find((r) => r.temperament === 'lonely') ?? property?.residents[0]
@@ -32,7 +32,7 @@ export function ConfirmationCard({ booking, property }: { booking: ViewingRecord
           </dl>
           {greeter && (
             <figure className="flex flex-col items-center gap-1 self-center text-center">
-              <Ghost seed={greeter.id} temperament={greeter.temperament} name={greeter.name} size={110} />
+              <Portrait id={greeter.id} temperament={greeter.temperament} name={greeter.name} size={100} />
               <figcaption className="font-mono text-xs text-smoke">
                 {greeter.name}
                 <br />

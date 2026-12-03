@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { BloodDripTrim } from '../components/BloodDripTrim'
 import { BookingForm } from '../components/BookingForm'
-import { Ghost } from '../components/Ghost'
+import { Portrait } from '../components/Portrait'
 import { HouseExplorer } from '../components/interior/HouseExplorer'
 import { HouseIllustration, isHouseId } from '../components/HouseIllustration'
 import { PropertyCard } from '../components/PropertyCard'
@@ -22,7 +22,7 @@ const TEMPERAMENT_STYLE: Record<Resident['temperament'], string> = {
 function ResidentCard({ r }: { r: Resident }) {
   return (
     <li className="flex gap-4 rounded-lg border-2 border-ash bg-crypt p-4 shadow-cel">
-      <Ghost seed={r.id} temperament={r.temperament} name={r.name} size={80} />
+      <Portrait id={r.id} temperament={r.temperament} name={r.name} size={76} />
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-display text-lg font-semibold text-bone">{r.name}</h3>
