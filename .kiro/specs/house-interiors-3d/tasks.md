@@ -18,7 +18,7 @@
 ## Phase 2: remaining houses
 - [x] Hollowmere Cottage
 - [x] Saint Ember Chapel Conversion
-- [ ] Marrow Point Lighthouse
+- [x] Marrow Point Lighthouse
 - [ ] Gallows Row Townhouse
 - [ ] Layouts and ghost placement for each; seed test that every resident has a room
 

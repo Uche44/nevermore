@@ -13,6 +13,7 @@ import {
 } from '../../lib/houseLayouts'
 import { BlackwoodExterior } from '../houses/BlackwoodExterior'
 import { HollowmereExterior } from '../houses/HollowmereExterior'
+import { MarrowPointExterior } from '../houses/MarrowPointExterior'
 import { SaintEmberExterior } from '../houses/SaintEmberExterior'
 import { C } from '../colors'
 import { PerfGuard } from '../SceneCanvas'
@@ -25,6 +26,7 @@ const EXTERIORS: Record<string, ComponentType<{ animated: boolean }>> = {
   'blackwood-manor': BlackwoodExterior,
   'hollowmere-cottage': HollowmereExterior,
   'saint-ember-chapel': SaintEmberExterior,
+  'marrow-point-lighthouse': MarrowPointExterior,
 }
 
 export interface ScareEvent {
@@ -76,7 +78,9 @@ function Rig({ layout, view, roomId, animated, scareAt }: { layout: HouseLayout;
       c?.target.set(0, 3.2, 0)
     } else if (view === 'dollhouse') {
       cam.fov = 40
-      cam.position.set(0, bounds.center[1] + 1.2, 17.5)
+      // Back off far enough that tall houses (four floors) fit with room for labels.
+      const fit = (bounds.size[1] + 2.5) / (2 * Math.tan((40 / 2) * (Math.PI / 180)))
+      cam.position.set(0, bounds.center[1] + 1.2, Math.max(17.5, fit))
       c?.target.set(...bounds.center)
     } else if (origin) {
       cam.fov = 62

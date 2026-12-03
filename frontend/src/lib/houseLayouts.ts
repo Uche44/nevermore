@@ -10,7 +10,7 @@ export const ROOM_D = 5
 export const PROP_KINDS = [
   'rug', 'portrait', 'clock', 'coatrack', 'stairs', 'table', 'chair', 'chandelier', 'sideboard', 'crib',
   'toybox', 'window', 'organ', 'bench', 'barrel', 'cabinet', 'candle', 'crate',
-  'stove', 'shelves', 'bed', 'wardrobe', 'plate', 'altar', 'bell',
+  'stove', 'shelves', 'bed', 'wardrobe', 'plate', 'altar', 'bell', 'lamp',
 ] as const
 export const PropKindSchema = z.enum(PROP_KINDS)
 export type PropKind = z.infer<typeof PropKindSchema>
@@ -328,10 +328,93 @@ const SAINT_EMBER: HouseLayout = LayoutSchema.parse({
   },
 })
 
+const MARROW_POINT: HouseLayout = LayoutSchema.parse({
+  propertyId: 'marrow-point-lighthouse',
+  cols: 1,
+  rooms: [
+    {
+      id: 'boathouse',
+      label: 'The Boat Store',
+      blurb: 'A damp stone store at the foot of the tower, full of barrels and crates. Everything here is a little wet, and so are the footprints.',
+      colStart: 0,
+      floor: -1,
+      wall: '#3A3836',
+      props: [
+        p('barrel', -2.2, -1.6),
+        p('barrel', -1.3, -1.8, { scale: 0.9 }),
+        p('crate', 2.0, -1.7),
+        p('crate', 2.6, 0.6, { scale: 0.8, rotY: 0.5 }),
+        p('rug', 0, 0.8, { scale: 0.8 }),
+        p('candle', 2.0, -1.7, { y: 0.8 }),
+      ],
+      ghostAnchors: [[-0.6, -0.2], [1.2, 0.8]],
+    },
+    {
+      id: 'quarters',
+      label: "The Keeper's Quarters",
+      blurb: 'A round little kitchen and bedroom with a stove, a narrow bed and a chair turned toward the sea. Someone is still waiting for a ship.',
+      colStart: 0,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('stove', -2.2, -1.9),
+        p('bed', 2.3, -1.4),
+        p('table', 0, 0.3, { scale: 0.75 }),
+        p('chair', -1.0, 0.3, { rotY: Math.PI / 2 }),
+        p('window', 0.3, -2.45, { y: 1.7 }),
+        p('plate', 0, 0.3, { y: 0.7 }),
+        p('candle', 0.6, 0.3, { y: 0.7 }),
+      ],
+      ghostAnchors: [[-1.2, 1.0], [1.0, 0.9]],
+    },
+    {
+      id: 'landing',
+      label: 'The Wet Stairs',
+      blurb: 'A cold landing on the spiral stair, with a clock that runs on tide time. Wet footprints climb past here every night and do not dry.',
+      colStart: 0,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('stairs', -0.8, -1.2),
+        p('clock', 2.3, -2.0),
+        p('window', -2.2, -2.45, { y: 1.7 }),
+        p('shelves', 2.3, 0.8, { rotY: -Math.PI / 2 }),
+        p('candle', 2.3, -2.0, { y: 0 }),
+      ],
+      ghostAnchors: [[-1.6, 0.5], [0.9, 0.7]],
+    },
+    {
+      id: 'lantern',
+      label: 'The Lantern Room',
+      blurb: 'The lamp room at the top, all glass and brass. The great lens turns on its own, and the keeper on shift watches you from beside it.',
+      colStart: 0,
+      floor: 2,
+      wall: '#3A3836',
+      props: [
+        p('lamp', 0, -0.2),
+        p('window', -2.4, -2.45, { y: 1.7 }),
+        p('window', 2.4, -2.45, { y: 1.7 }),
+        p('chair', -2.0, 1.2, { rotY: Math.PI / 4 }),
+      ],
+      ghostAnchors: [[-1.7, 0.2]],
+    },
+  ],
+  residentRoom: {
+    'keeper-hobb': 'lantern',
+    'drowned-annie': 'boathouse',
+    'captain-flint-lowe': 'boathouse',
+    'the-cabin-boy': 'landing',
+    'old-gull-eye': 'landing',
+    'mrs-seabright': 'quarters',
+    'the-fog-warden': 'quarters',
+  },
+})
+
 const LAYOUTS: Readonly<Record<string, HouseLayout>> = {
   [BLACKWOOD.propertyId]: BLACKWOOD,
   [HOLLOWMERE.propertyId]: HOLLOWMERE,
   [SAINT_EMBER.propertyId]: SAINT_EMBER,
+  [MARROW_POINT.propertyId]: MARROW_POINT,
 }
 
 export function getLayout(propertyId: string): HouseLayout | undefined {

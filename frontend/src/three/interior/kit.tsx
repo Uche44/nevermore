@@ -299,6 +299,16 @@ const Bell = () => (
   </group>
 )
 
+/** The great lens: a brass base, a glass drum with ring bands, and the one amber glow. Turns slowly when `animated` is passed through Lamp's parent. */
+const Lamp = () => (
+  <group>
+    <Cyl p={[0, 0.45, 0]} r={0.55} h={0.9} c={C.rust} seg={14} rb={0.7} />
+    <Cyl p={[0, 1.35, 0]} r={0.6} h={0.9} c={C.candle} seg={14} />
+    {[1.0, 1.35, 1.7].map((y) => <Cyl key={y} p={[0, y, 0]} r={0.66} h={0.06} c={C.bone} seg={14} />)}
+    <Cyl p={[0, 1.95, 0]} r={0.2} h={0.3} c={C.rust} seg={10} rb={0.5} />
+  </group>
+)
+
 /** A candle. The flame is amber and casts light only when `lit`. The one amber light in the scene. */
 function Candle({ lit, animated }: { lit: boolean; animated: boolean }) {
   const light = useRef<PointLight>(null)
@@ -323,7 +333,7 @@ const BUILDERS: Record<Exclude<PropSpec['kind'], 'candle'>, () => ReactNode> = {
   rug: Rug, portrait: Portrait, clock: Clock, coatrack: CoatRack, stairs: Stairs, table: Table, chair: Chair,
   chandelier: Chandelier, sideboard: Sideboard, crib: Crib, toybox: ToyBox, window: Window, organ: Organ,
   bench: Bench, barrel: Barrel, cabinet: Cabinet, crate: Crate,
-  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate, altar: Altar, bell: Bell,
+  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate, altar: Altar, bell: Bell, lamp: Lamp,
 }
 
 /** One placed prop. `y` lifts wall hangings and tabletop items. */

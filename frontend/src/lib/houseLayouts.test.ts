@@ -94,4 +94,13 @@ describe('house layouts', () => {
     expect(ghostsInRoom(l, property, 'loft', 0).map((g) => g.resident.id)).toEqual(['the-soprano'])
     expect(ghostsInHouse(l, property, 10)).toHaveLength(0)
   })
+
+  it('Marrow Point: the keeper is in the lantern room by night and gone by day', () => {
+    const l = getLayout('marrow-point-lighthouse')
+    const property = PROPERTIES.find((p) => p.id === 'marrow-point-lighthouse')
+    if (!l || !property) throw new Error('missing fixture')
+    expect(ghostsInRoom(l, property, 'lantern', 22).map((g) => g.resident.id)).toEqual(['keeper-hobb'])
+    expect(ghostsInRoom(l, property, 'lantern', 12)).toHaveLength(0)
+    expect(ghostsInRoom(l, property, 'landing', 7).map((g) => g.resident.id)).toEqual(['old-gull-eye'])
+  })
 })
