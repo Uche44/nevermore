@@ -19,8 +19,8 @@
 - [x] Hollowmere Cottage
 - [x] Saint Ember Chapel Conversion
 - [x] Marrow Point Lighthouse
-- [ ] Gallows Row Townhouse
-- [ ] Layouts and ghost placement for each; seed test that every resident has a room
+- [x] Gallows Row Townhouse
+- [x] Layouts and ghost placement for each; seed test that every resident has a room
 
 ## Phase 3: polish
 - [ ] Performance pass (draw calls, instancing, mid-range laptop 60 fps)

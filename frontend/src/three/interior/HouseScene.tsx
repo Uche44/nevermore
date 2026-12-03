@@ -13,6 +13,7 @@ import {
 } from '../../lib/houseLayouts'
 import { BlackwoodExterior } from '../houses/BlackwoodExterior'
 import { HollowmereExterior } from '../houses/HollowmereExterior'
+import { GallowsRowExterior } from '../houses/GallowsRowExterior'
 import { MarrowPointExterior } from '../houses/MarrowPointExterior'
 import { SaintEmberExterior } from '../houses/SaintEmberExterior'
 import { C } from '../colors'
@@ -27,6 +28,7 @@ const EXTERIORS: Record<string, ComponentType<{ animated: boolean }>> = {
   'hollowmere-cottage': HollowmereExterior,
   'saint-ember-chapel': SaintEmberExterior,
   'marrow-point-lighthouse': MarrowPointExterior,
+  'gallows-row-townhouse': GallowsRowExterior,
 }
 
 export interface ScareEvent {

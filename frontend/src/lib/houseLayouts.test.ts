@@ -3,8 +3,8 @@ import { ROOM_D, allLayouts, getLayout, ghostsInHouse, ghostsInRoom, houseBounds
 import { PROPERTIES } from './seed'
 
 describe('house layouts', () => {
-  it('has a layout for Blackwood Manor', () => {
-    expect(getLayout('blackwood-manor')).toBeDefined()
+  it('has a layout for every property in the seed', () => {
+    for (const property of PROPERTIES) expect(getLayout(property.id), property.id).toBeDefined()
     expect(getLayout('nowhere')).toBeUndefined()
   })
 
@@ -47,10 +47,9 @@ describe('house layouts', () => {
     }
   })
 
-  it('every room has enough anchors for the residents housed there', () => {
-    const l = getLayout('blackwood-manor')
-    const property = PROPERTIES.find((p) => p.id === 'blackwood-manor')
-    if (!l || !property) throw new Error('missing fixture')
+  it.each(allLayouts().map((l) => [l.propertyId, l] as const))('%s: every room has enough anchors for the residents housed there', (_id, l) => {
+    const property = PROPERTIES.find((p) => p.id === l.propertyId)
+    if (!property) throw new Error('missing fixture')
     for (const room of l.rooms) {
       const housed = property.residents.filter((r) => l.residentRoom[r.id] === room.id).length
       expect(room.ghostAnchors.length, room.id).toBeGreaterThanOrEqual(housed)
@@ -102,5 +101,14 @@ describe('house layouts', () => {
     expect(ghostsInRoom(l, property, 'lantern', 22).map((g) => g.resident.id)).toEqual(['keeper-hobb'])
     expect(ghostsInRoom(l, property, 'lantern', 12)).toHaveLength(0)
     expect(ghostsInRoom(l, property, 'landing', 7).map((g) => g.resident.id)).toEqual(['old-gull-eye'])
+  })
+
+  it('Gallows Row: the portrait watches in business hours and Mrs. Grimsby turns the dial at six', () => {
+    const l = getLayout('gallows-row-townhouse')
+    const property = PROPERTIES.find((p) => p.id === 'gallows-row-townhouse')
+    if (!l || !property) throw new Error('missing fixture')
+    expect(ghostsInRoom(l, property, 'hall', 12).map((g) => g.resident.id)).toEqual(['the-portrait'])
+    expect(ghostsInRoom(l, property, 'parlour', 18).map((g) => g.resident.id)).toEqual(['mrs-grimsby'])
+    expect(ghostsInRoom(l, property, 'parlour', 1).map((g) => g.resident.id)).toEqual(['tobias-the-lodger'])
   })
 })

@@ -309,6 +309,16 @@ const Lamp = () => (
   </group>
 )
 
+/** The disputed radiator. The dial is the only thing in the house that is ever warm. */
+const Radiator = () => (
+  <group>
+    {[-0.55, -0.27, 0, 0.27, 0.55].map((x) => <Box key={x} p={[x, 0.55, 0]} s={[0.2, 0.9, 0.18]} c={C.smoke} />)}
+    <Box p={[0, 1.05, 0]} s={[1.5, 0.08, 0.24]} c={C.ash} />
+    <Box p={[0, 0.12, 0]} s={[1.5, 0.08, 0.24]} c={C.ash} />
+    <Cyl p={[0.85, 0.7, 0.05]} r={0.1} h={0.1} c={C.rust} seg={10} rot={[Math.PI / 2, 0, 0]} />
+  </group>
+)
+
 /** A candle. The flame is amber and casts light only when `lit`. The one amber light in the scene. */
 function Candle({ lit, animated }: { lit: boolean; animated: boolean }) {
   const light = useRef<PointLight>(null)
@@ -333,7 +343,7 @@ const BUILDERS: Record<Exclude<PropSpec['kind'], 'candle'>, () => ReactNode> = {
   rug: Rug, portrait: Portrait, clock: Clock, coatrack: CoatRack, stairs: Stairs, table: Table, chair: Chair,
   chandelier: Chandelier, sideboard: Sideboard, crib: Crib, toybox: ToyBox, window: Window, organ: Organ,
   bench: Bench, barrel: Barrel, cabinet: Cabinet, crate: Crate,
-  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate, altar: Altar, bell: Bell, lamp: Lamp,
+  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate, altar: Altar, bell: Bell, lamp: Lamp, radiator: Radiator,
 }
 
 /** One placed prop. `y` lifts wall hangings and tabletop items. */

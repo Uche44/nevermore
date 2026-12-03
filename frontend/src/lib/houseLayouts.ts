@@ -10,7 +10,7 @@ export const ROOM_D = 5
 export const PROP_KINDS = [
   'rug', 'portrait', 'clock', 'coatrack', 'stairs', 'table', 'chair', 'chandelier', 'sideboard', 'crib',
   'toybox', 'window', 'organ', 'bench', 'barrel', 'cabinet', 'candle', 'crate',
-  'stove', 'shelves', 'bed', 'wardrobe', 'plate', 'altar', 'bell', 'lamp',
+  'stove', 'shelves', 'bed', 'wardrobe', 'plate', 'altar', 'bell', 'lamp', 'radiator',
 ] as const
 export const PropKindSchema = z.enum(PROP_KINDS)
 export type PropKind = z.infer<typeof PropKindSchema>
@@ -410,11 +410,77 @@ const MARROW_POINT: HouseLayout = LayoutSchema.parse({
   },
 })
 
+const GALLOWS_ROW: HouseLayout = LayoutSchema.parse({
+  propertyId: 'gallows-row-townhouse',
+  cols: 1,
+  rooms: [
+    {
+      id: 'hall',
+      label: 'The Front Hall',
+      blurb: 'A narrow hall with a very watchful portrait, a coat rack and a staircase. Thirteen steps up. Fourteen down. Please count.',
+      colStart: 0,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('stairs', -1.0, -1.2),
+        p('portrait', 1.2, -2.45, { y: 2.0, scale: 1.2 }),
+        p('coatrack', 2.4, 0.9),
+        p('clock', 2.4, -1.9),
+        p('rug', 0.2, 0.9, { scale: 0.8 }),
+        p('candle', 2.4, -1.9, { y: 0 }),
+      ],
+      ghostAnchors: [[0.9, -0.3]],
+    },
+    {
+      id: 'parlour',
+      label: 'The Parlour and Landing',
+      blurb: 'A cramped parlour at the top of the first flight, with a radiator that someone keeps adjusting. The landing is where the lodger paces.',
+      colStart: 0,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('radiator', -2.3, -2.1),
+        p('table', 0.6, 0.3, { scale: 0.8 }),
+        p('chair', -0.6, 0.3, { rotY: Math.PI / 2 }),
+        p('chair', 1.8, 0.3, { rotY: -Math.PI / 2 }),
+        p('window', 1.0, -2.45, { y: 1.7 }),
+        p('rug', 0.6, 0.8),
+        p('candle', 0.6, 0.3, { y: 0.7 }),
+      ],
+      ghostAnchors: [[-1.6, -0.6], [2.0, 1.3]],
+    },
+    {
+      id: 'bedroom',
+      label: 'The Cold Bedroom',
+      blurb: 'A bedroom where the radiator is always off, by decision. Mr. Grimsby supervises the draught from his side of the bed.',
+      colStart: 0,
+      floor: 2,
+      wall: '#3A3836',
+      props: [
+        p('bed', -1.8, -1.4),
+        p('wardrobe', 2.3, -2.0),
+        p('radiator', 0.9, -2.1),
+        p('window', -0.1, -2.45, { y: 1.7 }),
+        p('rug', 0, 0.8),
+        p('candle', -0.1, -1.0, { y: 0 }),
+      ],
+      ghostAnchors: [[0.6, 0.3]],
+    },
+  ],
+  residentRoom: {
+    'the-portrait': 'hall',
+    'mrs-grimsby': 'parlour',
+    'tobias-the-lodger': 'parlour',
+    'mr-grimsby': 'bedroom',
+  },
+})
+
 const LAYOUTS: Readonly<Record<string, HouseLayout>> = {
   [BLACKWOOD.propertyId]: BLACKWOOD,
   [HOLLOWMERE.propertyId]: HOLLOWMERE,
   [SAINT_EMBER.propertyId]: SAINT_EMBER,
   [MARROW_POINT.propertyId]: MARROW_POINT,
+  [GALLOWS_ROW.propertyId]: GALLOWS_ROW,
 }
 
 export function getLayout(propertyId: string): HouseLayout | undefined {
