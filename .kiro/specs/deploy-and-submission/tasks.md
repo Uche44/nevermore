@@ -1,7 +1,7 @@
 # Tasks: Deploy and submission
 
 - [ ] README with run/test/deploy and judge notes
-- [ ] `vercel.json` SPA rewrite
+- [x] `vercel.json` SPA rewrite
 - [ ] Deploy and test from a clean browser profile
 - [ ] Verify LICENSE in About and `.kiro` tracked (`git ls-files .kiro`)
 - [ ] Complete ASSETS.md audit
