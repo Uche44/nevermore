@@ -85,4 +85,13 @@ describe('house layouts', () => {
     expect(ghostsInRoom(l, property, 'pantry', 21).map((g) => g.resident.id)).toEqual(['percival'])
     expect(ghostsInHouse(l, property, 4)).toHaveLength(0)
   })
+
+  it('Saint Ember: Hob rings at noon in the belfry, the Soprano sings in the loft at midnight', () => {
+    const l = getLayout('saint-ember-chapel')
+    const property = PROPERTIES.find((p) => p.id === 'saint-ember-chapel')
+    if (!l || !property) throw new Error('missing fixture')
+    expect(ghostsInRoom(l, property, 'belfry', 13).map((g) => g.resident.id)).toEqual(['little-hob'])
+    expect(ghostsInRoom(l, property, 'loft', 0).map((g) => g.resident.id)).toEqual(['the-soprano'])
+    expect(ghostsInHouse(l, property, 10)).toHaveLength(0)
+  })
 })

@@ -10,7 +10,7 @@ export const ROOM_D = 5
 export const PROP_KINDS = [
   'rug', 'portrait', 'clock', 'coatrack', 'stairs', 'table', 'chair', 'chandelier', 'sideboard', 'crib',
   'toybox', 'window', 'organ', 'bench', 'barrel', 'cabinet', 'candle', 'crate',
-  'stove', 'shelves', 'bed', 'wardrobe', 'plate',
+  'stove', 'shelves', 'bed', 'wardrobe', 'plate', 'altar', 'bell',
 ] as const
 export const PropKindSchema = z.enum(PROP_KINDS)
 export type PropKind = z.infer<typeof PropKindSchema>
@@ -230,9 +230,108 @@ const HOLLOWMERE: HouseLayout = LayoutSchema.parse({
   },
 })
 
+const SAINT_EMBER: HouseLayout = LayoutSchema.parse({
+  propertyId: 'saint-ember-chapel',
+  cols: 2,
+  rooms: [
+    {
+      id: 'crypt',
+      label: 'The Crypt',
+      blurb: 'A cool crypt under the nave. The offering box is down here, and so is someone who keeps counting it.',
+      colStart: 0,
+      colSpan: 2,
+      floor: -1,
+      wall: '#3A3836',
+      props: [
+        p('cabinet', -3.6, -1.9),
+        p('crate', 2.4, -1.8),
+        p('crate', 3.3, -1.4, { scale: 0.8, rotY: 0.4 }),
+        p('barrel', 4.3, 1.0),
+        p('rug', -0.4, 0.6),
+        p('candle', -2.6, -1.4, { y: 0 }),
+      ],
+      ghostAnchors: [[0, -0.2]],
+    },
+    {
+      id: 'nave',
+      label: 'The Nave',
+      blurb: 'A tall nave with crooked pews and a stained window that is pretty in daylight and rude at night.',
+      colStart: 0,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('altar', 0, -1.9),
+        p('bench', -1.6, 0.2),
+        p('bench', 1.6, 0.2),
+        p('bench', -1.6, 1.4),
+        p('bench', 1.6, 1.4),
+        p('window', 0, -2.45, { y: 1.9 }),
+        p('candle', 1.0, -1.9, { y: 0.9 }),
+      ],
+      ghostAnchors: [[0, -0.5]],
+    },
+    {
+      id: 'vestry',
+      label: 'The Vestry',
+      blurb: 'A cramped vestry of robes and ledgers. The door has been shut a very long time, on purpose, by a cat.',
+      colStart: 1,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('wardrobe', -1.8, -2.1),
+        p('shelves', 1.5, -2.2),
+        p('table', 0.3, 0.4, { scale: 0.7 }),
+        p('chair', -0.7, 0.4, { rotY: Math.PI / 2 }),
+        p('candle', 0.3, 0.4, { y: 0.65 }),
+      ],
+      ghostAnchors: [[0.9, -0.2]],
+    },
+    {
+      id: 'loft',
+      label: 'The Choir Loft',
+      blurb: 'A choir loft with an old organ and a view of the nave. Someone is still holding a note up here.',
+      colStart: 0,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('organ', 0, -1.9),
+        p('bench', 0, -0.8),
+        p('bench', -2.0, 0.9),
+        p('window', -2.1, -2.45, { y: 1.8 }),
+        p('window', 2.1, -2.45, { y: 1.8 }),
+        p('candle', 2.2, -0.6, { y: 0 }),
+      ],
+      ghostAnchors: [[-1.2, 0.2]],
+    },
+    {
+      id: 'belfry',
+      label: 'The Belfry',
+      blurb: 'A windy belfry with one great bell. Its rope moves when nobody is pulling it, usually at noon.',
+      colStart: 1,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('bell', 0, -0.2),
+        p('crate', -2.2, -1.6),
+        p('window', 2.2, -2.45, { y: 1.8 }),
+        p('candle', -2.2, -1.6, { y: 0.55 }),
+      ],
+      ghostAnchors: [[1.4, 0.5]],
+    },
+  ],
+  residentRoom: {
+    'brother-tobias': 'nave',
+    'sister-agnes': 'crypt',
+    'old-moss': 'vestry',
+    'the-soprano': 'loft',
+    'little-hob': 'belfry',
+  },
+})
+
 const LAYOUTS: Readonly<Record<string, HouseLayout>> = {
   [BLACKWOOD.propertyId]: BLACKWOOD,
   [HOLLOWMERE.propertyId]: HOLLOWMERE,
+  [SAINT_EMBER.propertyId]: SAINT_EMBER,
 }
 
 export function getLayout(propertyId: string): HouseLayout | undefined {

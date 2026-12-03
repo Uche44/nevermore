@@ -13,6 +13,7 @@ import {
 } from '../../lib/houseLayouts'
 import { BlackwoodExterior } from '../houses/BlackwoodExterior'
 import { HollowmereExterior } from '../houses/HollowmereExterior'
+import { SaintEmberExterior } from '../houses/SaintEmberExterior'
 import { C } from '../colors'
 import { PerfGuard } from '../SceneCanvas'
 import { GhostSprite } from './GhostSprite'
@@ -23,6 +24,7 @@ export type HouseView = 'exterior' | 'dollhouse' | 'room'
 const EXTERIORS: Record<string, ComponentType<{ animated: boolean }>> = {
   'blackwood-manor': BlackwoodExterior,
   'hollowmere-cottage': HollowmereExterior,
+  'saint-ember-chapel': SaintEmberExterior,
 }
 
 export interface ScareEvent {

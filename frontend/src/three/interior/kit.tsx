@@ -277,6 +277,28 @@ const Plate = () => (
   </group>
 )
 
+/** Stone altar with a cloth and a pair of candle stubs. */
+const Altar = () => (
+  <group>
+    <Box p={[0, 0.55, 0]} s={[2.0, 1.1, 0.8]} c={C.smoke} />
+    <Box p={[0, 1.12, 0]} s={[2.2, 0.08, 0.95]} c={C.bone} />
+    <Box p={[0, 0.7, 0.42]} s={[1.5, 0.9, 0.03]} c={C.bloodDry} />
+    <Cyl p={[-0.7, 1.28, 0]} r={0.06} h={0.3} c={C.bone} seg={8} />
+    <Cyl p={[0.7, 1.28, 0]} r={0.06} h={0.3} c={C.bone} seg={8} />
+  </group>
+)
+
+/** The belfry bell, hung from a beam, with a rope that sways in place. */
+const Bell = () => (
+  <group>
+    <Box p={[0, 3.0, 0]} s={[3.0, 0.2, 0.3]} c={C.crust} />
+    <Cyl p={[0, 2.2, 0]} r={0.2} h={0.5} c={C.rust} seg={12} rb={0.7} />
+    <Cyl p={[0, 1.65, 0]} r={0.7} h={0.6} c={C.rust} seg={12} rb={0.95} />
+    <Ball p={[0, 1.25, 0]} r={0.14} c={C.ash} />
+    <Cyl p={[0.9, 1.5, 0]} r={0.03} h={3.0} c={C.bone} seg={6} />
+  </group>
+)
+
 /** A candle. The flame is amber and casts light only when `lit`. The one amber light in the scene. */
 function Candle({ lit, animated }: { lit: boolean; animated: boolean }) {
   const light = useRef<PointLight>(null)
@@ -301,7 +323,7 @@ const BUILDERS: Record<Exclude<PropSpec['kind'], 'candle'>, () => ReactNode> = {
   rug: Rug, portrait: Portrait, clock: Clock, coatrack: CoatRack, stairs: Stairs, table: Table, chair: Chair,
   chandelier: Chandelier, sideboard: Sideboard, crib: Crib, toybox: ToyBox, window: Window, organ: Organ,
   bench: Bench, barrel: Barrel, cabinet: Cabinet, crate: Crate,
-  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate,
+  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate, altar: Altar, bell: Bell,
 }
 
 /** One placed prop. `y` lifts wall hangings and tabletop items. */
