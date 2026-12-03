@@ -76,4 +76,13 @@ describe('house layouts', () => {
     expect(ghostsInRoom(l, property, 'music', 0).map((g) => g.resident.id).sort()).toEqual(['barnaby-wick', 'the-organist'])
     expect(ghostsInHouse(l, property, 12)).toHaveLength(0)
   })
+
+  it('Hollowmere: Granny is in the kitchen at teatime and Percival in the pantry after supper', () => {
+    const l = getLayout('hollowmere-cottage')
+    const property = PROPERTIES.find((p) => p.id === 'hollowmere-cottage')
+    if (!l || !property) throw new Error('missing fixture')
+    expect(ghostsInRoom(l, property, 'kitchen', 16).map((g) => g.resident.id)).toEqual(['granny-wren'])
+    expect(ghostsInRoom(l, property, 'pantry', 21).map((g) => g.resident.id)).toEqual(['percival'])
+    expect(ghostsInHouse(l, property, 4)).toHaveLength(0)
+  })
 })

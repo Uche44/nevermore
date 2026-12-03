@@ -219,6 +219,64 @@ const Crate = () => (
   </group>
 )
 
+const Stove = () => (
+  <group>
+    <Box p={[0, 0.5, 0]} s={[1.2, 1.0, 0.85]} c={C.crust} />
+    <Box p={[0, 1.03, 0]} s={[1.25, 0.06, 0.9]} c={C.ash} />
+    <Box p={[0, 0.5, 0.44]} s={[0.7, 0.45, 0.02]} c={C.void} />
+    <Cyl p={[0.35, 2.05, -0.2]} r={0.1} h={2.1} c={C.ash} seg={8} />
+    {/* the kettle that boils itself */}
+    <Ball p={[-0.25, 1.28, 0]} r={0.24} c={C.smoke} />
+    <Cyl p={[-0.25, 1.5, 0]} r={0.08} h={0.08} c={C.ash} seg={8} />
+    <Cyl p={[-0.5, 1.36, 0]} r={0.035} h={0.3} c={C.smoke} seg={6} rot={[0, 0, 1.0]} />
+    <mesh position={[-0.25, 1.52, 0]}>
+      <torusGeometry args={[0.16, 0.025, 6, 12, Math.PI]} />
+      <Toon color={C.ash} />
+    </mesh>
+  </group>
+)
+
+const Shelves = () => (
+  <group>
+    <Box p={[-0.9, 1.1, 0]} s={[0.08, 2.2, 0.5]} c={C.crust} />
+    <Box p={[0.9, 1.1, 0]} s={[0.08, 2.2, 0.5]} c={C.crust} />
+    {[0.45, 1.2, 1.95].map((y) => <Box key={y} p={[0, y, 0]} s={[1.8, 0.07, 0.5]} c={C.rust} />)}
+    {[-0.6, -0.15, 0.4].map((x, i) => <Cyl key={`a${x}`} p={[x, 0.65, 0]} r={0.14} h={0.3} c={i === 1 ? C.rot : C.bone} />)}
+    {[-0.55, 0.0, 0.55].map((x, i) => <Cyl key={`b${x}`} p={[x, 1.4, 0]} r={0.13} h={0.32} c={i === 0 ? C.bone : C.rot} />)}
+    {[-0.5, 0.1, 0.6].map((x) => <Box key={`c${x}`} p={[x, 2.15, 0]} s={[0.35, 0.28, 0.3]} c={C.smoke} />)}
+  </group>
+)
+
+const Bed = () => (
+  <group>
+    <Box p={[0, 0.3, 0]} s={[1.15, 0.3, 2.1]} c={C.rust} />
+    <Box p={[0, 0.55, 0.05]} s={[1.05, 0.2, 1.95]} c={C.bone} />
+    <Box p={[0, 0.68, 0.45]} s={[1.08, 0.12, 1.2]} c={C.bloodDry} />
+    <Box p={[0, 0.7, -0.75]} s={[0.8, 0.14, 0.4]} c={C.bone} />
+    <Box p={[0, 0.8, -1.05]} s={[1.2, 1.0, 0.08]} c={C.rust} />
+  </group>
+)
+
+const Wardrobe = () => (
+  <group>
+    <Box p={[0, 1.1, 0]} s={[1.3, 2.2, 0.6]} c={C.crust} />
+    <Box p={[-0.32, 1.1, 0.31]} s={[0.6, 2.0, 0.02]} c={C.rust} />
+    <Box p={[0.32, 1.1, 0.31]} s={[0.6, 2.0, 0.02]} c={C.rust} />
+    <Ball p={[-0.08, 1.1, 0.35]} r={0.05} c={C.bone} />
+    <Ball p={[0.08, 1.1, 0.35]} r={0.05} c={C.bone} />
+  </group>
+)
+
+/** The plate with too many cookies. */
+const Plate = () => (
+  <group>
+    <Cyl p={[0, 0.02, 0]} r={0.26} h={0.04} c={C.bone} seg={14} />
+    {([[-0.1, -0.05], [0.1, 0.0], [0, 0.12], [0.05, -0.12], [-0.12, 0.1]] as const).map(([x, z], i) => (
+      <Cyl key={i} p={[x, 0.07 + (i > 2 ? 0.05 : 0), z]} r={0.07} h={0.04} c={C.rust} seg={10} />
+    ))}
+  </group>
+)
+
 /** A candle. The flame is amber and casts light only when `lit`. The one amber light in the scene. */
 function Candle({ lit, animated }: { lit: boolean; animated: boolean }) {
   const light = useRef<PointLight>(null)
@@ -243,6 +301,7 @@ const BUILDERS: Record<Exclude<PropSpec['kind'], 'candle'>, () => ReactNode> = {
   rug: Rug, portrait: Portrait, clock: Clock, coatrack: CoatRack, stairs: Stairs, table: Table, chair: Chair,
   chandelier: Chandelier, sideboard: Sideboard, crib: Crib, toybox: ToyBox, window: Window, organ: Organ,
   bench: Bench, barrel: Barrel, cabinet: Cabinet, crate: Crate,
+  stove: Stove, shelves: Shelves, bed: Bed, wardrobe: Wardrobe, plate: Plate,
 }
 
 /** One placed prop. `y` lifts wall hangings and tabletop items. */

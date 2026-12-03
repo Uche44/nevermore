@@ -16,7 +16,7 @@
 - [x] Faint of Heart and reduced-motion pass on every new animation, camera move, flash and sound
 
 ## Phase 2: remaining houses
-- [ ] Hollowmere Cottage
+- [x] Hollowmere Cottage
 - [ ] Saint Ember Chapel Conversion
 - [ ] Marrow Point Lighthouse
 - [ ] Gallows Row Townhouse

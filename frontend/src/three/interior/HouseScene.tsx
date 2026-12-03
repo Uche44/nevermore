@@ -12,6 +12,7 @@ import {
   type PlacedGhost,
 } from '../../lib/houseLayouts'
 import { BlackwoodExterior } from '../houses/BlackwoodExterior'
+import { HollowmereExterior } from '../houses/HollowmereExterior'
 import { C } from '../colors'
 import { PerfGuard } from '../SceneCanvas'
 import { GhostSprite } from './GhostSprite'
@@ -21,6 +22,7 @@ export type HouseView = 'exterior' | 'dollhouse' | 'room'
 
 const EXTERIORS: Record<string, ComponentType<{ animated: boolean }>> = {
   'blackwood-manor': BlackwoodExterior,
+  'hollowmere-cottage': HollowmereExterior,
 }
 
 export interface ScareEvent {

@@ -10,6 +10,7 @@ export const ROOM_D = 5
 export const PROP_KINDS = [
   'rug', 'portrait', 'clock', 'coatrack', 'stairs', 'table', 'chair', 'chandelier', 'sideboard', 'crib',
   'toybox', 'window', 'organ', 'bench', 'barrel', 'cabinet', 'candle', 'crate',
+  'stove', 'shelves', 'bed', 'wardrobe', 'plate',
 ] as const
 export const PropKindSchema = z.enum(PROP_KINDS)
 export type PropKind = z.infer<typeof PropKindSchema>
@@ -161,7 +162,78 @@ const BLACKWOOD: HouseLayout = LayoutSchema.parse({
   },
 })
 
-const LAYOUTS: Readonly<Record<string, HouseLayout>> = { [BLACKWOOD.propertyId]: BLACKWOOD }
+const HOLLOWMERE: HouseLayout = LayoutSchema.parse({
+  propertyId: 'hollowmere-cottage',
+  cols: 2,
+  rooms: [
+    {
+      id: 'kitchen',
+      label: 'The Kitchen',
+      blurb: 'A warm kitchen where the kettle boils itself at four and there is always a plate of cookies, and always too many.',
+      colStart: 0,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('stove', -2.2, -2.0),
+        p('table', 0.4, 0.3, { scale: 0.8 }),
+        p('chair', -0.9, 0.3, { rotY: Math.PI / 2 }),
+        p('chair', 1.7, 0.3, { rotY: -Math.PI / 2 }),
+        p('plate', 0.1, 0.3, { y: 0.7 }),
+        p('window', 1.8, -2.45, { y: 1.7 }),
+        p('rug', 0.4, 0.6),
+        p('candle', 0.95, 0.3, { y: 0.7 }),
+      ],
+      ghostAnchors: [[-1.4, -0.1]],
+    },
+    {
+      id: 'pantry',
+      label: 'The Pantry',
+      blurb: 'A narrow pantry of jars and tins. Somebody is humming in here, mostly off key.',
+      colStart: 1,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('shelves', -1.6, -2.2),
+        p('shelves', 1.3, -2.2),
+        p('window', -0.15, -2.45, { y: 1.7, scale: 0.8 }),
+        p('barrel', 2.3, 0.6),
+        p('crate', -2.2, 0.9),
+        p('crate', -1.5, 1.3, { scale: 0.75, rotY: 0.5 }),
+        p('candle', -2.2, 0.9, { y: 0.7 }),
+      ],
+      ghostAnchors: [[0.2, -0.3]],
+    },
+    {
+      id: 'bedroom',
+      label: 'The Bedrooms',
+      blurb: 'Two small beds under one slanted roof, made up and turned down for guests. Granny will tuck you in whether you ask or not.',
+      colStart: 0,
+      colSpan: 2,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('bed', -3.3, -1.5),
+        p('bed', 3.3, -1.5),
+        p('wardrobe', 0, -2.1),
+        p('window', -1.8, -2.45, { y: 1.7 }),
+        p('window', 1.8, -2.45, { y: 1.7 }),
+        p('portrait', 4.9, -2.45, { y: 2.0 }),
+        p('rug', 0, 0.8),
+        p('candle', 1.9, -1.9, { y: 0 }),
+      ],
+      ghostAnchors: [[0, 0.2]],
+    },
+  ],
+  residentRoom: {
+    'granny-wren': 'kitchen',
+    percival: 'pantry',
+  },
+})
+
+const LAYOUTS: Readonly<Record<string, HouseLayout>> = {
+  [BLACKWOOD.propertyId]: BLACKWOOD,
+  [HOLLOWMERE.propertyId]: HOLLOWMERE,
+}
 
 export function getLayout(propertyId: string): HouseLayout | undefined {
   return LAYOUTS[propertyId]
