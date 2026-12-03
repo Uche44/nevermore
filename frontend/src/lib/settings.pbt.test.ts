@@ -1,6 +1,6 @@
 import fc from 'fast-check'
 import { describe, it } from 'vitest'
-import { SOUND_NAMES, motionAllowed, soundAllowed, type Settings } from './settings'
+import { SOUND_NAMES, ambienceGain, motionAllowed, soundAllowed, type Settings } from './settings'
 
 const settingsArb: fc.Arbitrary<Settings> = fc.record({
   faint: fc.boolean(),
@@ -27,6 +27,15 @@ describe('settings properties', () => {
       fc.property(settingsArb, fc.constantFrom('heartbeat', 'giggle'), (s, n) =>
         !s.faint || !soundAllowed(s, n, true),
       ),
+    )
+  })
+  it('ambience is silent when muted or locked, and Faint is never louder than normal', () => {
+    fc.assert(
+      fc.property(settingsArb, fc.boolean(), (s, unlocked) => {
+        const g = ambienceGain(s, unlocked)
+        if (s.muted || !unlocked) return g === 0
+        return g > 0 && ambienceGain({ ...s, faint: true }, unlocked) <= ambienceGain({ ...s, faint: false }, unlocked)
+      }),
     )
   })
 })

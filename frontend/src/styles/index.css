@@ -169,3 +169,72 @@ html[data-motion='on'] .card-hover {
 html[data-motion='on'] .card-hover:hover {
   transform: translate(-2px, -3px) scale(1.015, 0.99) rotate(-0.4deg);
 }
+
+/* Atmosphere: subtle film grain and vignette on top of everything */
+.grain {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+@keyframes grain-shift {
+  0% { background-position: 0 0; }
+  20% { background-position: -40px 30px; }
+  40% { background-position: 70px -20px; }
+  60% { background-position: -20px -60px; }
+  80% { background-position: 50px 40px; }
+  100% { background-position: 0 0; }
+}
+.grain-anim {
+  animation: grain-shift 1s steps(5, end) infinite;
+}
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45) 100%);
+}
+
+/* Boiling line: only when motion is on */
+html[data-motion='on'] .boil {
+  filter: url(#boil);
+}
+
+/* Blood drips hang under wax-seal buttons on hover. Decorative, never over text, hidden in Faint of Heart. */
+.drip-hover {
+  position: relative;
+}
+.drip-hover::before,
+.drip-hover::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 2px);
+  width: 6px;
+  height: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--blood-dry);
+  border: 0 solid var(--rust);
+  border-width: 0 1px 1px;
+  pointer-events: none;
+  transition: height 220ms steps(5, end);
+}
+.drip-hover::before { left: 22%; }
+.drip-hover::after { left: 64%; }
+.drip-hover:hover::before { height: 12px; }
+.drip-hover:hover::after { height: 18px; }
+html[data-faint='on'] .drip-hover::before,
+html[data-faint='on'] .drip-hover::after {
+  display: none;
+}
+html[data-motion='off'] .drip-hover::before,
+html[data-motion='off'] .drip-hover::after {
+  transition: none;
+}
+
+/* Disclosure stamp lands with a thump */
+@keyframes stamp-land {
+  0% { transform: rotate(-6deg) scale(2.2); opacity: 0; }
+  60% { transform: rotate(-6deg) scale(0.92); opacity: 1; }
+  100% { transform: rotate(-6deg) scale(1); opacity: 1; }
+}
+html[data-motion='on'] .stamp-land {
+  animation: stamp-land 420ms steps(6, end) both;
+}
+.stamp-wait {
+  opacity: 0;
+}

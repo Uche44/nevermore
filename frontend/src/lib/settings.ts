@@ -25,3 +25,9 @@ export function soundAllowed(s: Settings, name: SoundName, unlocked: boolean): b
   if (s.reducedMotion && name === 'whoosh') return false
   return true
 }
+
+/** Target gain for the ambient hum. Silent until audio is unlocked or when muted; quieter in Faint of Heart. */
+export function ambienceGain(s: Settings, unlocked: boolean): number {
+  if (!unlocked || s.muted) return 0
+  return s.faint ? 0.06 : 0.13
+}

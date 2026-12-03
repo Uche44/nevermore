@@ -1,4 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { sound } from '../audio/SoundManager'
+import { useSoundUnlocked } from '../audio/useSound'
+import { Atmosphere } from './Atmosphere'
 import { useSettings } from './SettingsContext'
 
 function FaintToggle() {
@@ -46,19 +49,30 @@ function FaintToggle() {
 
 function MuteButton() {
   const { muted, setMuted } = useSettings()
+  const unlocked = useSoundUnlocked()
+  const off = !unlocked || muted
+  const label = !unlocked ? 'Turn sound on' : muted ? 'Unmute sound' : 'Mute sound'
+  async function onClick() {
+    if (!unlocked) {
+      await sound.unlock()
+      setMuted(false)
+      return
+    }
+    setMuted(!muted)
+  }
   return (
     <button
       type="button"
-      aria-pressed={muted}
-      aria-label={muted ? 'Unmute sound' : 'Mute sound'}
-      onClick={() => setMuted(!muted)}
+      aria-pressed={unlocked ? muted : undefined}
+      aria-label={label}
+      onClick={onClick}
       className="press flex cursor-pointer items-center gap-2 rounded-lg border-2 border-ash bg-crypt px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-bone shadow-cel"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor" />
-        {muted ? <path d="m17 9 5 6m0-6-5 6" /> : <path d="M16.5 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" />}
+        {off ? <path d="m17 9 5 6m0-6-5 6" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" />}
       </svg>
-      <span>{muted ? 'Silent' : 'Sound'}</span>
+      <span>{!unlocked ? 'Sound off' : muted ? 'Silent' : 'Sound on'}</span>
     </button>
   )
 }
@@ -69,6 +83,7 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
 export function Layout() {
   return (
     <>
+      <Atmosphere />
       <a href="#main" className="skip-link">Skip to the haunting</a>
       <header className="relative border-b-2 border-crust bg-crypt">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-10">

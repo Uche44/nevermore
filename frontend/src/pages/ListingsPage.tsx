@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import { sound } from '../audio/SoundManager'
 import { FilterBar } from '../components/FilterBar'
 import { PropertyCard } from '../components/PropertyCard'
 import { getProperties } from '../lib/data'
@@ -7,6 +8,14 @@ import { useFilterParams } from '../lib/useFilterParams'
 export function ListingsPage() {
   const [params, setParams] = useFilterParams()
   const results = useMemo(() => getProperties(params), [params])
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    sound.play('rustle')
+  }, [params])
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 md:px-10">

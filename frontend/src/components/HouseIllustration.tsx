@@ -174,7 +174,7 @@ export function HouseIllustration({ id, className = '', decorative = false }: { 
   return (
     <svg
       viewBox="0 0 300 200"
-      className={className}
+      className={`boil ${className}`}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : ALT[id]}
       aria-hidden={decorative ? true : undefined}

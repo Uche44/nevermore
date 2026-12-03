@@ -8,6 +8,7 @@ import { Ghost } from '../components/Ghost'
 import { HouseIllustration } from '../components/HouseIllustration'
 import { PropertyCard } from '../components/PropertyCard'
 import { useSettings } from '../components/SettingsContext'
+import { useMotionAllowed } from '../components/useMotionAllowed'
 import { SkullMeter } from '../components/SkullMeter'
 import { formatPrice } from '../lib/dates'
 import { PROPERTIES } from '../lib/seed'
@@ -32,7 +33,8 @@ function Fallback2D() {
 }
 
 export function LandingPage() {
-  const { motion, muted } = useSettings()
+  const { muted } = useSettings()
+  const motion = useMotionAllowed()
   const { ok: can3D, markSlow } = useCanUse3D()
   const root = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLDivElement>(null)
@@ -69,6 +71,19 @@ export function LandingPage() {
     }, root)
     return () => ctx.revert()
   }, [motion])
+
+  // Heartbeat deepens and quickens as you scroll away from the house. Silent in Faint of Heart (see soundAllowed).
+  useEffect(() => {
+    let timer = 0
+    const beat = () => {
+      const p = sceneState.progress
+      if (p > 0.5 && !document.hidden) sound.play('heartbeat')
+      const depth = Math.min(1, Math.max(0, (p - 0.5) / 0.5))
+      timer = window.setTimeout(beat, 2600 - depth * 1500)
+    }
+    timer = window.setTimeout(beat, 2600)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   async function enter() {
     await sound.unlock()

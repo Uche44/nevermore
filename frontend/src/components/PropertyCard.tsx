@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { sound } from '../audio/SoundManager'
 import { formatPrice } from '../lib/dates'
 import { eraOf } from '../lib/filter'
 import type { Property } from '../lib/schemas'
@@ -10,7 +11,7 @@ import { SkullMeter } from './SkullMeter'
 export function PropertyCard({ property: p }: { property: Property }) {
   const harmless = p.residents.every((r) => r.temperament !== 'hostile')
   return (
-    <article className="card-hover relative flex flex-col overflow-hidden rounded-lg border-2 border-crust bg-crypt shadow-cel">
+    <article onPointerEnter={() => sound.play('boing')} className="card-hover relative flex flex-col overflow-hidden rounded-lg border-2 border-crust bg-crypt shadow-cel">
       <BloodDripTrim />
       <div className="mt-5 aspect-[3/2] overflow-hidden border-y-2 border-void">
         {isHouseId(p.id) && <HouseIllustration id={p.id} className="size-full" />}

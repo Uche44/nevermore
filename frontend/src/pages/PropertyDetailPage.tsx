@@ -4,6 +4,7 @@ import { BookingForm } from '../components/BookingForm'
 import { Ghost } from '../components/Ghost'
 import { HouseIllustration, isHouseId } from '../components/HouseIllustration'
 import { PropertyCard } from '../components/PropertyCard'
+import { StampBadge } from '../components/StampBadge'
 import { SkullMeter } from '../components/SkullMeter'
 import { getProperty, getSimilar } from '../lib/data'
 import { formatPrice } from '../lib/dates'
@@ -103,9 +104,7 @@ export function PropertyDetailPage() {
             <ul className="mt-4 list-disc space-y-2 pl-5 text-bone">
               {p.disclosure.map((d) => <li key={d}>{d}</li>)}
             </ul>
-            <span className="mt-5 inline-block -rotate-3 rounded sm:absolute sm:right-4 sm:top-4 sm:mt-0 sm:-rotate-6 border-4 border-double border-blood-wet px-2 py-1 font-display text-sm font-bold uppercase tracking-widest text-blood-wet">
-              Certified cursed
-            </span>
+            <StampBadge />
           </section>
         </div>
 

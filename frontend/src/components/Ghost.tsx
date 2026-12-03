@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { sound } from '../audio/SoundManager'
 import { ghostLook, type GhostLook } from '../lib/ghostLook'
 import type { Temperament } from '../lib/schemas'
 import { useSettings } from './SettingsContext'
+import { useMotionAllowed } from './useMotionAllowed'
 
 interface Props {
   seed: string
@@ -30,7 +32,8 @@ const ANIM: Record<Temperament, string> = {
 const MAX_LOOK = 3
 
 export function Ghost({ seed, temperament, size = 96, decorative = false, name }: Props) {
-  const { motion, faint } = useSettings()
+  const { faint } = useSettings()
+  const motion = useMotionAllowed()
   const look = ghostLook(seed, temperament)
   const svgRef = useRef<SVGSVGElement>(null)
   const [look3, setLook3] = useState({ x: 0, y: 0 })
@@ -75,7 +78,8 @@ export function Ghost({ seed, temperament, size = 96, decorative = false, name }
       role={decorative ? undefined : 'img'}
       aria-hidden={decorative ? true : undefined}
       aria-labelledby={decorative ? undefined : titleId}
-      className={motion ? ANIM[temperament] : ''}
+      className={`boil ${motion ? ANIM[temperament] : ''}`}
+      onPointerEnter={() => temperament === 'mischievous' && sound.play('giggle')}
     >
       {!decorative && <title id={titleId}>{label}</title>}
       <ellipse cx="50" cy="94" rx="26" ry="4" fill="var(--void)" opacity="0.6" />
