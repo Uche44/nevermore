@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+@import '@fontsource/domine/600.css';
+@import '@fontsource/domine/700.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+@import '@fontsource/eb-garamond/600.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import '@fontsource/unifrakturcook/700.css';
+
+/* Design tokens: see .kiro/steering/design-system.md */
+:root {
+  --void: #0a0909;
+  --crypt: #151313;
+  --ash: #3a3836;
+  --smoke: #8a8580;
+  --bone: #e6dcc6;
+  --blood-dry: #6e1416;
+  --crust: #3f0a0c;
+  --rust: #8a3a22;
+  --blood-wet: #b01e23;
+  --candle: #c99a3b;
+  --rot: #5b6b3a;
+  --ecto: #c8d8a0;
+
+  --cel: 4px 4px 0 #000;
+  --cel-red: 4px 4px 0 var(--crust);
+  --cel-press: 2px 2px 0 #000;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-crypt: var(--crypt);
+  --color-ash: var(--ash);
+  --color-smoke: var(--smoke);
+  --color-bone: var(--bone);
+  --color-blood-dry: var(--blood-dry);
+  --color-crust: var(--crust);
+  --color-rust: var(--rust);
+  --color-blood-wet: var(--blood-wet);
+  --color-candle: var(--candle);
+  --color-rot: var(--rot);
+  --color-ecto: var(--ecto);
+
+  --font-display: 'Domine', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-logo: 'UnifrakturCook', 'Domine', serif;
+
+  --radius-DEFAULT: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-cel: var(--cel);
+  --shadow-cel-red: var(--cel-red);
+  --shadow-cel-press: var(--cel-press);
+}
+
+html {
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  scroll-behavior: smooth;
+}
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--void);
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Focus: visible bone ring on every interactive element */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+::selection {
+  background: var(--blood-dry);
+  color: var(--bone);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--bone);
+  color: var(--void);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Cel-shaded press: translate and flatten the hard shadow */
+.press {
+  transition: transform 90ms steps(2), box-shadow 90ms steps(2), background-color 120ms steps(3);
+}
+.press:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--cel-press);
+}
+
+/* Idle loops use stepped easing. Disabled when motion is off. */
+@keyframes blink-window {
+  0%, 82%, 100% { opacity: 1; }
+  86%, 94% { opacity: 0.35; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.02); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -2px); }
+}
+@keyframes jitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -1px); }
+  50% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, 1px); }
+}
+.idle-blink { animation: blink-window 5s steps(1, end) infinite; }
+.idle-breathe { transform-origin: 50% 100%; transform-box: fill-box; animation: breathe 4s steps(8, end) infinite; }
+.idle-bob { animation: bob 2.4s steps(6, end) infinite; }
+.idle-drift { animation: drift 4s steps(8, end) infinite; }
+.idle-jitter { animation: jitter 0.5s steps(1, end) infinite; }
+
+/* Motion off: OS reduced-motion, or Faint of Heart */
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html *,
+  html *::before,
+  html *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Faint of Heart: no blood drips */
+html[data-faint='on'] .blood-drip {
+  display: none;
+}
+
+/* Card hover squash-and-stretch, only when motion is on */
+html[data-motion='on'] .card-hover {
+  transition: transform 140ms steps(4, end);
+}
+html[data-motion='on'] .card-hover:hover {
+  transform: translate(-2px, -3px) scale(1.015, 0.99) rotate(-0.4deg);
+}
