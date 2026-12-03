@@ -106,21 +106,26 @@ export const EFFECTS: Record<SoundName, Effect> = {
     }
   },
   drip(ctx, out, t) {
-    // Water-drop "bloop": a sine that sweeps up fast, plus a soft wet tick on impact.
-    const o = ctx.createOscillator()
-    o.type = 'sine'
-    o.frequency.setValueAtTime(380, t)
-    o.frequency.exponentialRampToValueAtTime(980, t + 0.07)
-    o.connect(env(ctx, out, t, 0.22, 0.008, 0.16))
-    o.start(t)
-    o.stop(t + 0.18)
-    const n = noise(ctx, 0.06)
-    const f = ctx.createBiquadFilter()
-    f.type = 'bandpass'
-    f.Q.value = 2
-    f.frequency.value = 1800
-    n.connect(f).connect(env(ctx, out, t, 0.08, 0.004, 0.05))
-    n.start(t)
-    n.stop(t + 0.06)
+    // "plit-plat": a small bright tick, then a wetter, lower splat just after.
+    const tick = (at: number, freq: number, q: number, peak: number, dur: number, ping: number) => {
+      const n = noise(ctx, dur + 0.02)
+      const f = ctx.createBiquadFilter()
+      f.type = 'bandpass'
+      f.Q.value = q
+      f.frequency.setValueAtTime(freq * 1.5, at)
+      f.frequency.exponentialRampToValueAtTime(freq, at + dur)
+      n.connect(f).connect(env(ctx, out, at, peak, 0.003, dur))
+      n.start(at)
+      n.stop(at + dur + 0.02)
+      const o = ctx.createOscillator()
+      o.type = 'sine'
+      o.frequency.setValueAtTime(ping, at)
+      o.frequency.exponentialRampToValueAtTime(ping * 0.6, at + dur)
+      o.connect(env(ctx, out, at, peak * 0.5, 0.002, dur * 0.8))
+      o.start(at)
+      o.stop(at + dur)
+    }
+    tick(t, 3200, 5, 0.3, 0.05, 2400) // plit
+    tick(t + 0.1, 1100, 2.5, 0.42, 0.11, 520) // plat
   },
 }
