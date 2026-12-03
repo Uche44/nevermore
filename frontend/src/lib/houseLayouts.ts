@@ -1,0 +1,227 @@
+import { z } from 'zod'
+import { activeAt } from './ghostSchedule'
+import type { Property, Resident } from './schemas'
+
+/** Every room in the cutaway is built from these units. Width scales with `colSpan`. */
+export const ROOM_W = 6
+export const ROOM_H = 3.4
+export const ROOM_D = 5
+
+export const PROP_KINDS = [
+  'rug', 'portrait', 'clock', 'coatrack', 'stairs', 'table', 'chair', 'chandelier', 'sideboard', 'crib',
+  'toybox', 'window', 'organ', 'bench', 'barrel', 'cabinet', 'candle', 'crate',
+] as const
+export const PropKindSchema = z.enum(PROP_KINDS)
+export type PropKind = z.infer<typeof PropKindSchema>
+
+const PropSchema = z.object({
+  kind: PropKindSchema,
+  /** Room-local position on the floor plane, centered on the room. */
+  x: z.number(),
+  z: z.number(),
+  /** Height above the floor for wall hangings and tabletop items. */
+  y: z.number().default(0),
+  rotY: z.number().default(0),
+  scale: z.number().positive().default(1),
+})
+export type PropSpec = z.infer<typeof PropSchema>
+
+const RoomSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  /** Read aloud by screen readers when the room is entered. */
+  blurb: z.string().min(1),
+  colStart: z.number().int().min(0),
+  colSpan: z.number().int().min(1).max(2).default(1),
+  floor: z.number().int().min(-1).max(2),
+  /** Wall color for the room shell. A palette token hex, see three/colors.ts. */
+  wall: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  props: z.array(PropSchema).min(1),
+  /** Where ghosts hover, in room-local x/z. One per resident housed here, at least. */
+  ghostAnchors: z.array(z.tuple([z.number(), z.number()])).min(1),
+})
+export type RoomSpec = z.infer<typeof RoomSchema>
+
+const LayoutSchema = z
+  .object({
+    propertyId: z.string().min(1),
+    cols: z.number().int().min(1).max(3),
+    rooms: z.array(RoomSchema).min(3).max(5),
+    /** resident id -> room id. Every resident has exactly one room. */
+    residentRoom: z.record(z.string(), z.string()),
+  })
+  .refine((l) => new Set(l.rooms.map((r) => r.id)).size === l.rooms.length, { message: 'room ids must be unique' })
+export type HouseLayout = z.infer<typeof LayoutSchema>
+
+const p = (kind: PropKind, x: number, zz: number, extra: Partial<Omit<PropSpec, 'kind' | 'x' | 'z'>> = {}): PropSpec =>
+  PropSchema.parse({ kind, x, z: zz, ...extra })
+
+const BLACKWOOD: HouseLayout = LayoutSchema.parse({
+  propertyId: 'blackwood-manor',
+  cols: 2,
+  rooms: [
+    {
+      id: 'cellar',
+      label: 'The Cellar',
+      blurb: 'A low stone cellar with barrels, crates and a cabinet of curiosities that has never once been dusted.',
+      colStart: 0,
+      colSpan: 2,
+      floor: -1,
+      wall: '#3A3836',
+      props: [
+        p('cabinet', -3.6, -1.9),
+        p('barrel', 2.2, -1.8),
+        p('barrel', 3.1, -1.5, { scale: 0.9 }),
+        p('crate', 0.4, -1.9),
+        p('crate', 4.4, 1.2, { rotY: 0.5 }),
+        p('rug', -0.5, 0.6),
+        p('candle', 0.4, -1.9, { y: 0.8 }),
+      ],
+      ghostAnchors: [[-1.6, 0.4]],
+    },
+    {
+      id: 'hall',
+      label: 'The Front Hall',
+      blurb: 'A grand front hall with a crooked staircase, a grandfather clock stuck at 3:07 and a coat that sometimes buttons itself.',
+      colStart: 0,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('stairs', -1.7, -1.3),
+        p('clock', 2.3, -2.1),
+        p('coatrack', 2.5, 0.9),
+        p('portrait', 0.5, -2.45, { y: 2.0 }),
+        p('rug', 0, 0.6),
+        p('candle', 2.3, -2.1, { y: 0 }),
+      ],
+      ghostAnchors: [[-0.4, 1.1]],
+    },
+    {
+      id: 'dining',
+      label: 'The Dining Room',
+      blurb: 'A long dining room set for a dinner that never ended. The silverware is rearranged when nobody is looking.',
+      colStart: 1,
+      floor: 0,
+      wall: '#3A3836',
+      props: [
+        p('table', 0, 0.2),
+        p('chair', -1.3, 0.2, { rotY: Math.PI / 2 }),
+        p('chair', 1.3, 0.2, { rotY: -Math.PI / 2 }),
+        p('chair', 0, 1.3, { rotY: Math.PI }),
+        p('chair', 0, -0.9),
+        p('chandelier', 0, 0.2),
+        p('sideboard', -2.0, -2.1),
+        p('window', 2.0, -2.45, { y: 1.7 }),
+        p('candle', 0.5, 0.2, { y: 0.9 }),
+      ],
+      ghostAnchors: [[-1.7, 1.2], [1.6, -1.0]],
+    },
+    {
+      id: 'nursery',
+      label: 'The Nursery',
+      blurb: 'A small nursery with a crib, a toy box and a door that locks itself at 3:07 a.m.',
+      colStart: 0,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('crib', -1.6, -1.3),
+        p('toybox', 1.8, -1.7),
+        p('window', 0.9, -2.45, { y: 1.7 }),
+        p('rug', 0.2, 0.7, { scale: 0.9 }),
+        p('candle', 1.8, -1.7, { y: 0.6 }),
+      ],
+      ghostAnchors: [[0.4, 0.5]],
+    },
+    {
+      id: 'music',
+      label: 'The Music Room',
+      blurb: 'A music room with a pipe organ, a stool pushed back from the keys and a chandelier with opinions.',
+      colStart: 1,
+      floor: 1,
+      wall: '#3A3836',
+      props: [
+        p('organ', 0.2, -1.9),
+        p('bench', 0.2, -0.8),
+        p('chandelier', -1.6, 0.4),
+        p('window', -2.1, -2.45, { y: 1.7 }),
+        p('portrait', 2.2, -2.45, { y: 2.0 }),
+        p('candle', 2.2, -1.2, { y: 0 }),
+      ],
+      ghostAnchors: [[-0.8, 0.9], [1.4, 0.7]],
+    },
+  ],
+  residentRoom: {
+    'alder-blackwood': 'cellar',
+    'cuthbert-pyne': 'hall',
+    'the-housekeeper': 'dining',
+    'lady-ottoline': 'dining',
+    'little-mae': 'nursery',
+    'the-organist': 'music',
+    'barnaby-wick': 'music',
+  },
+})
+
+const LAYOUTS: Readonly<Record<string, HouseLayout>> = { [BLACKWOOD.propertyId]: BLACKWOOD }
+
+export function getLayout(propertyId: string): HouseLayout | undefined {
+  return LAYOUTS[propertyId]
+}
+
+export function allLayouts(): readonly HouseLayout[] {
+  return Object.values(LAYOUTS)
+}
+
+export function roomWidth(r: RoomSpec): number {
+  return r.colSpan * ROOM_W
+}
+
+/** World position of the room's floor center. The house is centered on x = 0 and sits on y = 0 at its lowest floor. */
+export function roomOrigin(l: HouseLayout, r: RoomSpec): [number, number, number] {
+  const minFloor = Math.min(...l.rooms.map((x) => x.floor))
+  return [(r.colStart + r.colSpan / 2 - l.cols / 2) * ROOM_W, (r.floor - minFloor) * ROOM_H, 0]
+}
+
+/** Overall size and center of the cutaway, for framing the camera. */
+export function houseBounds(l: HouseLayout): { center: [number, number, number]; size: [number, number, number] } {
+  const floors = l.rooms.map((r) => r.floor)
+  const n = Math.max(...floors) - Math.min(...floors) + 1
+  return { center: [0, (n * ROOM_H) / 2, 0], size: [l.cols * ROOM_W, n * ROOM_H, ROOM_D] }
+}
+
+export function getRoom(l: HouseLayout, roomId: string): RoomSpec | undefined {
+  return l.rooms.find((r) => r.id === roomId)
+}
+
+/** Residents housed in a room, regardless of the hour. */
+export function residentsHoused(l: HouseLayout, property: Pick<Property, 'residents'>, roomId: string): Resident[] {
+  return property.residents.filter((r) => l.residentRoom[r.id] === roomId)
+}
+
+export interface PlacedGhost {
+  resident: Resident
+  roomId: string
+  /** Room-local x/z where the ghost hovers. */
+  anchor: [number, number]
+}
+
+/** Ghosts visible in a room at a given hour, each with a stable anchor (by order on the register). */
+export function ghostsInRoom(l: HouseLayout, property: Pick<Property, 'residents' | 'ghostCount'>, roomId: string, hour: number): PlacedGhost[] {
+  const room = getRoom(l, roomId)
+  if (!room) return []
+  const housed = residentsHoused(l, property, roomId)
+  const shown = housed
+    .map((resident, i) => ({ resident, i }))
+    .filter(({ resident }) => activeAt(resident, hour))
+  return shown
+    .map(({ resident, i }) => ({
+      resident,
+      roomId,
+      anchor: room.ghostAnchors[i % room.ghostAnchors.length] as [number, number],
+    }))
+    .slice(0, property.ghostCount)
+}
+
+/** Every ghost in the house at this hour, across all rooms, never more than `ghostCount`. */
+export function ghostsInHouse(l: HouseLayout, property: Pick<Property, 'residents' | 'ghostCount'>, hour: number): PlacedGhost[] {
+  return l.rooms.flatMap((r) => ghostsInRoom(l, property, r.id, hour)).slice(0, property.ghostCount)
+}

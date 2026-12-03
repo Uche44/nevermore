@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest'
+import { ROOM_D, allLayouts, getLayout, ghostsInHouse, ghostsInRoom, houseBounds, roomOrigin, roomWidth } from './houseLayouts'
+import { PROPERTIES } from './seed'
+
+describe('house layouts', () => {
+  it('has a layout for Blackwood Manor', () => {
+    expect(getLayout('blackwood-manor')).toBeDefined()
+    expect(getLayout('nowhere')).toBeUndefined()
+  })
+
+  it.each(allLayouts().map((l) => [l.propertyId, l] as const))('%s: every resident has an existing room', (_id, l) => {
+    const property = PROPERTIES.find((p) => p.id === l.propertyId)
+    expect(property).toBeDefined()
+    const roomIds = new Set(l.rooms.map((r) => r.id))
+    for (const r of property?.residents ?? []) {
+      expect(l.residentRoom[r.id], r.id).toBeDefined()
+      expect(roomIds.has(l.residentRoom[r.id] as string)).toBe(true)
+    }
+    for (const id of Object.keys(l.residentRoom)) {
+      expect(property?.residents.some((r) => r.id === id), `${id} is not a resident`).toBe(true)
+    }
+  })
+
+  it.each(allLayouts().map((l) => [l.propertyId, l] as const))('%s: ghost anchors and props sit inside their rooms', (_id, l) => {
+    for (const room of l.rooms) {
+      const hw = roomWidth(room) / 2
+      for (const [x, z] of room.ghostAnchors) {
+        expect(Math.abs(x)).toBeLessThanOrEqual(hw - 0.4)
+        expect(Math.abs(z)).toBeLessThanOrEqual(ROOM_D / 2 - 0.4)
+      }
+      for (const prop of room.props) {
+        expect(Math.abs(prop.x), `${room.id}/${prop.kind}`).toBeLessThanOrEqual(hw)
+        expect(Math.abs(prop.z), `${room.id}/${prop.kind}`).toBeLessThanOrEqual(ROOM_D / 2)
+      }
+    }
+  })
+
+  it.each(allLayouts().map((l) => [l.propertyId, l] as const))('%s: rooms do not overlap', (_id, l) => {
+    const seen = new Set<string>()
+    for (const r of l.rooms) {
+      for (let c = r.colStart; c < r.colStart + r.colSpan; c++) {
+        const key = `${c}:${r.floor}`
+        expect(seen.has(key), key).toBe(false)
+        seen.add(key)
+      }
+      expect(r.colStart + r.colSpan).toBeLessThanOrEqual(l.cols)
+    }
+  })
+
+  it('every room has enough anchors for the residents housed there', () => {
+    const l = getLayout('blackwood-manor')
+    const property = PROPERTIES.find((p) => p.id === 'blackwood-manor')
+    if (!l || !property) throw new Error('missing fixture')
+    for (const room of l.rooms) {
+      const housed = property.residents.filter((r) => l.residentRoom[r.id] === room.id).length
+      expect(room.ghostAnchors.length, room.id).toBeGreaterThanOrEqual(housed)
+    }
+  })
+
+  it('places rooms on a grid centered on x = 0 with the lowest floor at y = 0', () => {
+    const l = getLayout('blackwood-manor')
+    if (!l) throw new Error('missing fixture')
+    const byId = Object.fromEntries(l.rooms.map((r) => [r.id, roomOrigin(l, r)]))
+    expect(byId.cellar?.[0]).toBe(0)
+    expect(byId.cellar?.[1]).toBe(0)
+    expect(byId.hall?.[0]).toBeLessThan(0)
+    expect(byId.dining?.[0]).toBeGreaterThan(0)
+    expect(byId.nursery?.[1]).toBeGreaterThan(byId.hall?.[1] ?? 0)
+    expect(houseBounds(l).size[0]).toBe(12)
+  })
+
+  it('shows Barnaby and the Organist in the music room at midnight, and nobody at noon', () => {
+    const l = getLayout('blackwood-manor')
+    const property = PROPERTIES.find((p) => p.id === 'blackwood-manor')
+    if (!l || !property) throw new Error('missing fixture')
+    expect(ghostsInRoom(l, property, 'music', 0).map((g) => g.resident.id).sort()).toEqual(['barnaby-wick', 'the-organist'])
+    expect(ghostsInHouse(l, property, 12)).toHaveLength(0)
+  })
+})

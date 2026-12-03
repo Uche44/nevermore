@@ -29,6 +29,7 @@ class FakeCtx {
     return Promise.resolve()
   }
   createGain = node
+  createStereoPanner = () => ({ ...node(), pan: { value: 0 } })
   createOscillator = oscillators
   createBiquadFilter = node
   createBufferSource = node

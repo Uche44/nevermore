@@ -5,6 +5,7 @@ import { SOUND_NAMES, ambienceGain, motionAllowed, soundAllowed, type Settings }
 const settingsArb: fc.Arbitrary<Settings> = fc.record({
   faint: fc.boolean(),
   muted: fc.boolean(),
+  scares: fc.boolean(),
   reducedMotion: fc.boolean(),
 })
 const soundArb = fc.constantFrom(...SOUND_NAMES)
@@ -22,15 +23,24 @@ describe('settings properties', () => {
       ),
     )
   })
-  it('Faint of Heart never plays heartbeat, giggle or drip', () => {
+  it('Faint of Heart never plays heartbeat, giggle, drip, whisper, footsteps, knock or sting', () => {
     fc.assert(
-      fc.property(settingsArb, fc.constantFrom('heartbeat', 'giggle', 'drip'), (s, n) =>
+      fc.property(settingsArb, fc.constantFrom('heartbeat', 'giggle', 'drip', 'whisper', 'footsteps', 'knock', 'sting'), (s, n) =>
         !s.faint || !soundAllowed(s, n, true),
       ),
     )
   })
   it('reduced motion never plays the drip sound, since the drips do not move', () => {
     fc.assert(fc.property(settingsArb, (s) => !s.reducedMotion || !soundAllowed(s, 'drip', true)))
+  })
+  it('the sting needs opt-in and never plays with Faint of Heart or reduced motion', () => {
+    fc.assert(
+      fc.property(settingsArb, (s) => {
+        const ok = soundAllowed(s, 'sting', true)
+        if (!s.scares || s.faint || s.reducedMotion) return !ok
+        return ok === !s.muted
+      }),
+    )
   })
   it('ambience is silent when muted or locked, and Faint is never louder than normal', () => {
     fc.assert(

@@ -4,6 +4,13 @@ import { EFFECTS } from './synth'
 
 type AudioCtor = typeof AudioContext
 
+export interface PlayOptions {
+  /** Stereo position, -1 (left) to 1 (right). */
+  pan?: number
+  /** Volume multiplier, 0 to 1. Use it for distance. */
+  gain?: number
+}
+
 /** The same effect will not retrigger within this window (ms). Stops hover spam. */
 const MIN_GAP_MS = 140
 
@@ -63,14 +70,27 @@ export class SoundManager {
     }
   }
 
-  play(name: SoundName): void {
+  play(name: SoundName, opts?: PlayOptions): void {
     if (!this.ctx || !this.master) return
     if (!soundAllowed(this.settings, name, this.isUnlocked)) return
     const t = this.now()
     const prev = this.last.get(name)
     if (prev !== undefined && t - prev < MIN_GAP_MS) return
     this.last.set(name, t)
-    EFFECTS[name](this.ctx, this.master, this.ctx.currentTime)
+    let out: AudioNode = this.master
+    if (opts && (opts.pan !== undefined || opts.gain !== undefined)) {
+      const g = this.ctx.createGain()
+      g.gain.value = Math.min(1, Math.max(0, opts.gain ?? 1))
+      g.connect(this.master)
+      out = g
+      if (opts.pan !== undefined && typeof this.ctx.createStereoPanner === 'function') {
+        const p = this.ctx.createStereoPanner()
+        p.pan.value = Math.min(1, Math.max(-1, opts.pan))
+        p.connect(g)
+        out = p
+      }
+    }
+    EFFECTS[name](this.ctx, out, this.ctx.currentTime)
   }
 }
 

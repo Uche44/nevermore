@@ -8,23 +8,27 @@ interface Ctx extends Settings {
   motion: boolean
   setFaint: (v: boolean) => void
   setMuted: (v: boolean) => void
+  setScares: (v: boolean) => void
 }
 
 const SettingsCtx = createContext<Ctx | null>(null)
 
-function load(): Pick<Settings, 'faint' | 'muted'> {
+type Saved = Pick<Settings, 'faint' | 'muted' | 'scares'>
+const NONE: Saved = { faint: false, muted: false, scares: false }
+
+function load(): Saved {
   try {
     const raw = localStorage.getItem(KEY)
-    if (!raw) return { faint: false, muted: false }
+    if (!raw) return NONE
     const o: unknown = JSON.parse(raw)
     if (typeof o === 'object' && o !== null) {
       const r = o as Record<string, unknown>
-      return { faint: r.faint === true, muted: r.muted === true }
+      return { faint: r.faint === true, muted: r.muted === true, scares: r.scares === true }
     }
   } catch {
     /* ignore corrupt storage */
   }
-  return { faint: false, muted: false }
+  return NONE
 }
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
@@ -45,8 +49,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const motion = motionAllowed(settings)
 
   useEffect(() => {
-    sound.setSettings({ faint: saved.faint, muted: saved.muted, reducedMotion })
-  }, [saved.faint, saved.muted, reducedMotion])
+    sound.setSettings({ faint: saved.faint, muted: saved.muted, scares: saved.scares, reducedMotion })
+  }, [saved.faint, saved.muted, saved.scares, reducedMotion])
 
   useEffect(() => {
     const el = document.documentElement
@@ -69,6 +73,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       motion,
       setFaint: (faint) => persist({ ...saved, faint }),
       setMuted: (muted) => persist({ ...saved, muted }),
+      setScares: (scares) => persist({ ...saved, scares }),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [saved, reducedMotion, motion, persist],

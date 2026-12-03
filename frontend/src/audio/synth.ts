@@ -128,4 +128,84 @@ export const EFFECTS: Record<SoundName, Effect> = {
     tick(t, 3200, 5, 0.3, 0.05, 2400) // plit
     tick(t + 0.1, 1100, 2.5, 0.42, 0.11, 520) // plat
   },
+  draft(ctx, out, t) {
+    // Room tone: a slow, low breath of air that swells and fades.
+    const n = noise(ctx, 2.8)
+    const f = ctx.createBiquadFilter()
+    f.type = 'lowpass'
+    f.frequency.setValueAtTime(260, t)
+    f.frequency.linearRampToValueAtTime(520, t + 1.3)
+    f.frequency.linearRampToValueAtTime(240, t + 2.7)
+    n.connect(f).connect(env(ctx, out, t, 0.16, 1.2, 2.7))
+    n.start(t)
+    n.stop(t + 2.8)
+  },
+  whisper(ctx, out, t) {
+    // Three breathy syllables.
+    const syl = [0, 0.19, 0.4]
+    syl.forEach((d, i) => {
+      const at = t + d
+      const n = noise(ctx, 0.22)
+      const f = ctx.createBiquadFilter()
+      f.type = 'bandpass'
+      f.Q.value = 3
+      f.frequency.setValueAtTime(2200 + i * 450, at)
+      f.frequency.linearRampToValueAtTime(3400 - i * 300, at + 0.16)
+      n.connect(f).connect(env(ctx, out, at, 0.16, 0.05, 0.17))
+      n.start(at)
+      n.stop(at + 0.22)
+    })
+  },
+  footsteps(ctx, out, t) {
+    // Four slow, heavy steps that fade as they walk off.
+    for (let i = 0; i < 4; i++) {
+      const at = t + i * 0.46
+      const o = ctx.createOscillator()
+      o.type = 'sine'
+      o.frequency.setValueAtTime(110, at)
+      o.frequency.exponentialRampToValueAtTime(48, at + 0.12)
+      o.connect(env(ctx, out, at, 0.34 - i * 0.06, 0.006, 0.16))
+      o.start(at)
+      o.stop(at + 0.18)
+      const n = noise(ctx, 0.08)
+      const f = ctx.createBiquadFilter()
+      f.type = 'lowpass'
+      f.frequency.value = 600
+      n.connect(f).connect(env(ctx, out, at, 0.16 - i * 0.03, 0.004, 0.06))
+      n.start(at)
+      n.stop(at + 0.08)
+    }
+  },
+  knock(ctx, out, t) {
+    // Three knocks on old wood.
+    ;[0, 0.2, 0.4].forEach((d) => {
+      const at = t + d
+      const o = ctx.createOscillator()
+      o.type = 'triangle'
+      o.frequency.setValueAtTime(190, at)
+      o.frequency.exponentialRampToValueAtTime(90, at + 0.08)
+      o.connect(env(ctx, out, at, 0.4, 0.003, 0.12))
+      o.start(at)
+      o.stop(at + 0.14)
+    })
+  },
+  sting(ctx, out, t) {
+    // Jump-scare stab: a minor second, hard on, with a noise crack. Opt-in only.
+    ;[466, 494, 233].forEach((hz) => {
+      const o = ctx.createOscillator()
+      o.type = 'sawtooth'
+      o.frequency.value = hz
+      const f = ctx.createBiquadFilter()
+      f.type = 'lowpass'
+      f.frequency.setValueAtTime(3200, t)
+      f.frequency.exponentialRampToValueAtTime(500, t + 0.6)
+      o.connect(f).connect(env(ctx, out, t, 0.2, 0.004, 0.7))
+      o.start(t)
+      o.stop(t + 0.75)
+    })
+    const n = noise(ctx, 0.2)
+    n.connect(env(ctx, out, t, 0.3, 0.003, 0.18))
+    n.start(t)
+    n.stop(t + 0.2)
+  },
 }
