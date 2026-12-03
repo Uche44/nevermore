@@ -4,6 +4,7 @@ Running log for the Kiroween 2026 write-up. Append as we build.
 
 ## Task log
 - 2026-12-03 | Phase 0 | Kiro (CLI) turned the master brief (`AGENTS.MD`) into 8 steering docs, 10 EARS specs (requirements, design, tasks), 6 hooks and MCP config in one session. Surprise: reading the design mockups exposed conflicts with the brief (fonts, seed data, hotlinked AI images, amber overuse), so we resolved them first and encoded the decisions in `design-system.md` and `AGENTS.MD` before any code.
+- 2026-12-03 | data-layer + filter-engine | Kiro scaffolded Vite + React + TS (strict), zod schemas, seed, filter engine, URL params and viewing submission. 44 tests pass, including 7 property groups (subset, monotonic, conjunction, idempotence, sort + set preservation, search safety, booking validation) plus URL round-trip. Surprise: the brief asked for 3 to 7 residents per property, but Hollowmere has only 2 ghosts, so the schema now says 2 to 7 and never more than `ghostCount`. No PBT bug caught yet; the first runs passed.
 
 ## Decisions Kiro helped make
 - **Backend dropped.** Kiro compared three options (full FastAPI, frontend-only, frontend-first with optional backend) on deploy risk (free-tier cold starts, ephemeral SQLite) and time. We went frontend-only. Specs, PBT plan and hooks were rewritten to match.

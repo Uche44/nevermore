@@ -2,12 +2,12 @@
 
 Typed seed data for the five properties, zod schemas, and a client-side data access module. No backend.
 
-Status: **draft, awaiting approval** (build order 1 of 10).
+Status: **approved, implemented** (build order 1 of 10).
 
 ## Property data
 
 1. WHEN the app loads THE SYSTEM SHALL expose exactly five properties from a bundled typed seed module.
-2. WHEN a property is read THE SYSTEM SHALL provide id, name, tagline, price, beds, baths, builtYear, era, location, scareLevel (1 to 5), ghostCount, a two-paragraph backstory, a disclosure, and 3 to 7 residents.
+2. WHEN a property is read THE SYSTEM SHALL provide id, name, tagline, price, beds, baths, builtYear, era, location, scareLevel (1 to 5), ghostCount, a two-paragraph backstory, a disclosure, and 2 to 7 known residents (never more than ghostCount).
 3. WHEN a resident is read THE SYSTEM SHALL provide name, yearOfDeath (or unknown), cause, temperament (hostile | lonely | mischievous) and activeHours.
 4. THE SYSTEM SHALL validate the seed module against a zod schema at test time and fail the build on any invalid record.
 

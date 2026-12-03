@@ -2,7 +2,7 @@
 
 Pure shared logic for search, filter and sort in `frontend/src/lib/filter.ts`, with property-based tests. PBT is enabled for this spec.
 
-Status: **draft, awaiting approval** (build order 2 of 10).
+Status: **approved, implemented** (build order 2 of 10).
 
 ## Search
 
