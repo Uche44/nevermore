@@ -141,35 +141,20 @@ export const EFFECTS: Record<SoundName, Effect> = {
     n.stop(t + 2.8)
   },
   whisper(ctx, out, t) {
-    // A hushed phrase of breathy syllables. Length, pitch and pacing vary each time so it never sounds looped.
-    // Two voices a little apart in pitch make it feel like more than one mouth.
-    const count = 4 + Math.floor(Math.random() * 4)
-    const base = 1800 + Math.random() * 900
-    let at = t
-    for (let i = 0; i < count; i++) {
-      const len = 0.16 + Math.random() * 0.14
-      const peak = (0.24 + Math.random() * 0.12) * (i === count - 1 ? 0.6 : 1)
-      for (const [shift, level] of [[1, 1], [1.18, 0.6]] as const) {
-        const n = noise(ctx, len + 0.05)
-        const f = ctx.createBiquadFilter()
-        f.type = 'bandpass'
-        f.Q.value = 3.5
-        f.frequency.setValueAtTime((base + (i % 3) * 380) * shift, at)
-        f.frequency.linearRampToValueAtTime((base + 1100 - (i % 2) * 500) * shift, at + len)
-        n.connect(f).connect(env(ctx, out, at, peak * level, len * 0.35, len))
-        n.start(at)
-        n.stop(at + len + 0.05)
-      }
-      at += len + 0.04 + Math.random() * 0.14
-    }
-    // A low breath underneath the words.
-    const hiss = noise(ctx, at - t + 0.4)
-    const lp = ctx.createBiquadFilter()
-    lp.type = 'lowpass'
-    lp.frequency.value = 700
-    hiss.connect(lp).connect(env(ctx, out, t, 0.1, 0.4, at - t + 0.3))
-    hiss.start(t)
-    hiss.stop(at + 0.4)
+    // Three breathy syllables.
+    const syl = [0, 0.19, 0.4]
+    syl.forEach((d, i) => {
+      const at = t + d
+      const n = noise(ctx, 0.22)
+      const f = ctx.createBiquadFilter()
+      f.type = 'bandpass'
+      f.Q.value = 3
+      f.frequency.setValueAtTime(2200 + i * 450, at)
+      f.frequency.linearRampToValueAtTime(3400 - i * 300, at + 0.16)
+      n.connect(f).connect(env(ctx, out, at, 0.16, 0.05, 0.17))
+      n.start(at)
+      n.stop(at + 0.22)
+    })
   },
   footsteps(ctx, out, t) {
     // Four slow, heavy steps that fade as they walk off.

@@ -1,5 +1,7 @@
 import { DEFAULT_SETTINGS, ambienceGain, soundAllowed, type Settings, type SoundName } from '../lib/settings'
 import { startAmbience, type Ambience } from './ambience'
+import { pickSlice } from '../lib/sampleSlice'
+import { SAMPLE_URLS } from './samples'
 import { EFFECTS } from './synth'
 
 type AudioCtor = typeof AudioContext
@@ -23,6 +25,7 @@ export class SoundManager {
   private isUnlocked = false
   private listeners = new Set<() => void>()
   private last = new Map<SoundName, number>()
+  private samples = new Map<SoundName, AudioBuffer>()
 
   private now: () => number
 
@@ -66,8 +69,39 @@ export class SoundManager {
       this.isUnlocked = true
       if (!this.ambience) this.ambience = startAmbience(this.ctx, this.master as GainNode)
       this.applyAmbience()
+      this.loadSamples(this.ctx)
       this.listeners.forEach((l) => l())
     }
+  }
+
+  /** Fetch and decode recorded sounds after the first click. A missing or broken file just leaves the synth effect in place. */
+  private loadSamples(ctx: AudioContext): void {
+    if (typeof fetch !== 'function') return
+    for (const [name, url] of Object.entries(SAMPLE_URLS) as [SoundName, string][]) {
+      fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`${url}: ${r.status}`))))
+        .then((bytes) => ctx.decodeAudioData(bytes))
+        .then((buf) => void this.samples.set(name, buf))
+        .catch(() => undefined)
+    }
+  }
+
+  /** Play a random slice of a recording with short fades, so it never starts or ends with a click. */
+  private playSample(ctx: AudioContext, buf: AudioBuffer, out: AudioNode): void {
+    const { offset, duration } = pickSlice(buf.duration, Math.random)
+    if (duration <= 0) return
+    const fade = Math.min(0.4, duration / 3)
+    const t = ctx.currentTime
+    const g = ctx.createGain()
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.linearRampToValueAtTime(1, t + fade)
+    g.gain.setValueAtTime(1, t + duration - fade)
+    g.gain.linearRampToValueAtTime(0.0001, t + duration)
+    g.connect(out)
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+    src.connect(g)
+    src.start(t, offset, duration)
   }
 
   play(name: SoundName, opts?: PlayOptions): void {
@@ -90,7 +124,9 @@ export class SoundManager {
         out = p
       }
     }
-    EFFECTS[name](this.ctx, out, this.ctx.currentTime)
+    const sample = this.samples.get(name)
+    if (sample) this.playSample(this.ctx, sample, out)
+    else EFFECTS[name](this.ctx, out, this.ctx.currentTime)
   }
 }
 
