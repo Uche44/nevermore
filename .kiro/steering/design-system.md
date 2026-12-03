@@ -54,4 +54,4 @@ Reference: `design/nevermore_estates/DESIGN.md` and the mockups in `design/*/scr
 - Film grain and vignette on top, subtle.
 
 ## Art
-Every house is an original SVG: distinct silhouette, color accent, one special feature. Ghosts: round, friendly, big eyes. No photographs, no AI images, no third-party art.
+Every house is original, with a distinct silhouette, color accent and one special feature. Listing cards use the 2D SVG. The detail page shows a 3D house built from primitives in code (see `.kiro/specs/house-interiors-3d`), with the SVG as the fallback. Ghosts: round, friendly, big eyes. No photographs, no AI images, no third-party art.
