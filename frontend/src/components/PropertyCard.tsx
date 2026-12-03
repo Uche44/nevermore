@@ -4,6 +4,7 @@ import { formatPrice } from '../lib/dates'
 import { eraOf } from '../lib/filter'
 import type { Property } from '../lib/schemas'
 import { BloodDripTrim } from './BloodDripTrim'
+import { BloodRuns } from './BloodRuns'
 import { GhostTag } from './GhostTag'
 import { HouseIllustration, isHouseId } from './HouseIllustration'
 import { SkullMeter } from './SkullMeter'
@@ -13,8 +14,9 @@ export function PropertyCard({ property: p }: { property: Property }) {
   return (
     <article onPointerEnter={() => sound.play('boing')} className="card-hover relative flex flex-col overflow-hidden rounded-lg border-2 border-crust bg-crypt shadow-cel">
       <BloodDripTrim />
-      <div className="mt-5 aspect-[3/2] overflow-hidden border-y-2 border-void">
-        {isHouseId(p.id) && <HouseIllustration id={p.id} className="size-full" />}
+      <div className="relative mt-5 aspect-[3/2] border-y-2 border-void">
+        <div className="size-full overflow-hidden">{isHouseId(p.id) && <HouseIllustration id={p.id} className="size-full" />}</div>
+        <BloodRuns seed={p.id} />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
