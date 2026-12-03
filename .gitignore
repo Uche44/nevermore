@@ -8,3 +8,6 @@ dist/
 test-results/
 playwright-report/
 # NOTE: never ignore .kiro/
+
+# Reference mockups, kept local only (never imported by the app)
+design/
