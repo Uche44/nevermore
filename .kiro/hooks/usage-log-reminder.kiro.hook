@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Usage-log reminder",
+  "description": "After a spec task completes, append a line to KIRO_USAGE_LOG.md.",
+  "version": "1",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A spec task just finished. Append one line to KIRO_USAGE_LOG.md under the Task log section: date, feature/spec, what Kiro did, and anything surprising (bugs PBT caught, hook catches, spec vs vibe differences)."
+  }
+}

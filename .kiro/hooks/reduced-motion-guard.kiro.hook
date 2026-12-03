@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Reduced-motion guard",
+  "description": "When animation or 3D code changes, verify prefers-reduced-motion, Faint of Heart and mute are handled.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "frontend/src/**/*.tsx",
+      "frontend/src/three/**/*",
+      "frontend/src/audio/**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the changed file. If it adds animation, camera motion, flashing, or sound, confirm it respects prefers-reduced-motion, the Faint of Heart setting, and the mute state (see .kiro/steering/accessibility.md). Fix anything missing and explain briefly."
+  }
+}

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@600;700&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#e6e1e1", "on-primary": "#640c10", "surface-container-low": "#1d1b1b", "on-error": "#690005", "tertiary-fixed": "#d7eaad", "secondary": "#f2bf5c", "on-surface-variant": "#ddc0bd", "error-container": "#93000a", "on-secondary-fixed": "#271900", "on-primary-fixed-variant": "#832423", "primary-fixed-dim": "#ffb3ae", "primary": "#ffb3ae", "outline": "#a58b88", "inverse-primary": "#a33b38", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#3d4c1e", "on-secondary-container": "#ffe9c8", "surface-variant": "#363434", "on-secondary": "#412d00", "inverse-surface": "#e6e1e1", "tertiary-fixed-dim": "#bbce93", "secondary-fixed": "#ffdea6", "surface-container": "#211f1f", "on-tertiary": "#273509", "background": "#141313", "surface-dim": "#141313", "outline-variant": "#564240", "surface-bright": "#3b3939", "on-primary-fixed": "#410004", "primary-container": "#6e1416", "on-secondary-fixed-variant": "#5e4200", "on-background": "#e6e1e1", "surface-container-high": "#2b2a29", "surface-container-lowest": "#0f0e0e", "on-primary-container": "#f87b75", "secondary-fixed-dim": "#f2bf5c", "tertiary-container": "#2e3c10", "tertiary": "#bbce93", "on-tertiary-container": "#96a770", "surface": "#141313", "surface-container-highest": "#363434", "secondary-container": "#8b6400", "surface-tint": "#ffb3ae", "on-error-container": "#ffdad6", "on-tertiary-fixed": "#141f00", "primary-fixed": "#ffdad7", "inverse-on-surface": "#323030" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-xl": "2.5rem", "margin": "2.5rem" }, "fontFamily": { "title-md": ["EB Garamond"], "headline-md": ["Domine"], "label-md": ["Space Mono"], "body-lg": ["EB Garamond"], "headline-lg": ["Domine"], "display-lg": ["Domine"], "headline-xl": ["Domine"], "headline-sm": ["Domine"], "label-lg": ["Space Mono"], "headline-xl-mobile": ["Domine"], "body-md": ["EB Garamond"], "label-sm": ["Space Mono"], "display-lg-mobile": ["Domine"], "body-sm": ["EB Garamond"] }, "fontSize": { "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }], "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "400" }], "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.8)]"><div class="absolute top-0 left-0 w-full h-3 overflow-hidden pointer-events-none z-10 leading-none"><svg class="w-full h-full text-primary-container fill-current drop-shadow-[0_1px_0_rgba(138,58,34,1)]" preserveaspectratio="none" viewbox="0 0 1200 24" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L1200,0 L1200,6 C1150,6 1140,16 1120,16 C1100,16 1090,6 1040,6 C990,6 980,22 960,22 C940,22 930,6 880,6 C830,6 820,14 800,14 C780,14 770,6 720,6 C670,6 660,24 640,24 C620,24 610,6 560,6 C510,6 500,18 480,18 C460,18 450,6 400,6 C350,6 340,12 320,12 C300,12 290,6 240,6 C190,6 180,20 160,20 C140,20 130,6 80,6 C30,6 20,14 0,14 Z"></path></svg></div><div class="h-20 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-sm group focus:outline-none focus:ring-2 focus:ring-secondary rounded" data-path="home" href="#"><img alt="Nevermore Estates Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDQo4ECkvk8wjGrAnuBTRZs7HiLVbapNU3K2MLYBy0FXuDWOrNEAsbes_lZbMkIrAfrlff2y6zyLkOpR_tTDdAPlWkQwb-G7ewhedfAvHD7q9n1Iu7XJfV1LtjShn-rl6MM0vlDLSajHdbKuNYDPnTR31lGSqLVOYRvEzoB9eBce0-iKph0JEneMQYTlgVSgwQYEzBAiZPUPk5arvy2PCIhECjBbRw3g1HYzBHTbGZdKQ"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight group-hover:text-primary transition-colors">Nevermore Estates</span></a></div><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded"><a class="px-space-sm py-space-xs font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="px-space-sm py-space-xs font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="listings" href="#">Listings (5 Available)</a><a class="px-space-sm py-space-xs font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="residents-graveyard" href="#">Residents Graveyard</a><a class="px-space-sm py-space-xs font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="schedule-viewing" href="#">Schedule Viewing</a><a class="px-space-sm py-space-xs font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="404-chamber" href="#">404 Chamber</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-primary-container text-on-primary-container font-bold rounded" data-path="component-system" href="#">Component System</a></nav><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container rounded border-0 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors shadow-[2px_2px_0px_#000000] focus:outline-none focus:ring-2 focus:ring-secondary" type="button"><span class="material-symbols-outlined text-[18px] text-secondary">volume_up</span><span class="font-label-sm text-label-sm uppercase tracking-wider">Ambience [ON]</span></button><div class="flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container rounded shadow-[2px_2px_0px_#000000]"><span class="material-symbols-outlined text-[18px] text-primary">skull</span><span class="hidden md:inline font-label-sm text-label-sm text-on-surface-variant uppercase">Faint of Heart</span><button aria-checked="false" class="w-9 h-5 bg-surface-container-highest rounded-full p-0.5 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary flex items-center" role="switch" type="button"><div class="w-4 h-4 rounded-full bg-secondary transition-transform"></div></button></div><div class="relative group flex items-center"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#000000] focus:outline-none focus:ring-2 focus:ring-secondary"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="absolute right-0 top-full mt-2 hidden group-hover:block w-64 p-space-sm bg-surface-container-high rounded shadow-[4px_4px_0px_#000000] z-50 pointer-events-none"><p class="font-label-sm text-label-sm text-secondary font-bold uppercase">Resident Concierge</p><p class="font-body-sm text-body-sm text-on-surface">Lord Archibald (Deceased 1892) — Chief Apparition</p></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- System Header & Codex Title Banner -->
+<section class="relative w-full px-margin py-space-xl bg-surface-container-lowest overflow-hidden shadow-2xl">
+<div class="absolute -right-16 -top-24 w-96 h-96 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-20 w-80 h-80 rounded-full bg-secondary-container/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-3xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container-high rounded text-secondary font-label-sm text-label-sm uppercase tracking-widest shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+          Living Design System • v2.4 Arcane Spec
+        </div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+          Codex of Curated <span class="text-primary underline decoration-primary-container decoration-wavy">Horrors</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          The comprehensive design specification, atomic component atlas, tactile states, and strict WCAG/Necropolitical accessibility guidelines governing all Nevermore Estates interfaces.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm bg-surface-container p-space-sm rounded shadow-[4px_4px_0px_#000000]">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Spec Compliance</span>
+<span class="font-label-lg text-label-lg text-tertiary">AA+ (Necro-Grade)</span>
+</div>
+<div class="h-8 w-px bg-surface-variant mx-space-xs"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Tokens</span>
+<span class="font-label-lg text-label-lg text-secondary">38 Tokens</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main System Workspace Container -->
+<div class="w-full px-margin py-space-xl space-y-space-xl">
+<!-- Section 1: Palette Swatches & Necrotic Tokens -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Section 01 // Chromatology</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pigments &amp; Necrotic Tokens</h2>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant hidden md:block">Tactile high-contrast cel-shaded pigments</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-space-sm">
+<!-- Void Black -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-background shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Base</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Void Black</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#0A0909</span>
+<span>100% Opaque</span>
+</div>
+</div>
+</div>
+<!-- Crypt -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-surface shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Container</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Crypt</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#151313</span>
+<span>Surface Base</span>
+</div>
+</div>
+</div>
+<!-- Ash -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-surface-variant shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface">Structural</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Ash</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#3A3836</span>
+<span>Dividers &amp; Lines</span>
+</div>
+</div>
+</div>
+<!-- Smoke Gray -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-outline shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-surface-container-lowest">Placeholder</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Smoke Gray</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#8A8580</span>
+<span>Subtext</span>
+</div>
+</div>
+</div>
+<!-- Bone -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-on-surface shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-background">Text/Accent</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bone</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#E6DCC6</span>
+<span>High Contrast</span>
+</div>
+</div>
+</div>
+<!-- Dried Blood -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-primary-container shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-primary-container">Primary CTA</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Dried Blood</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#6E1416</span>
+<span>Brand Core</span>
+</div>
+</div>
+</div>
+<!-- Crust -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-on-primary-fixed shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-primary-fixed-dim">Border Accent</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Crust</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#3F0A0C</span>
+<span>Cell Outline</span>
+</div>
+</div>
+</div>
+<!-- Rust Edge -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-on-primary-fixed-variant shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-primary">Bevel Highlight</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Rust Edge</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#8A3A22</span>
+<span>Rim Light</span>
+</div>
+</div>
+</div>
+<!-- Wet Blood -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-error-container shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-error-container">Glow Accent</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Wet Blood</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#B01E23</span>
+<span>Hover Glow</span>
+</div>
+</div>
+</div>
+<!-- Candle Amber -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-secondary shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-secondary">Focus/Alert</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Candle Amber</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#C99A3B</span>
+<span>Focus Ring</span>
+</div>
+</div>
+</div>
+<!-- Rot Green -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-tertiary-container shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary">Safe Mode</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Rot Green</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#5B6B3A</span>
+<span>Friendly Spirit</span>
+</div>
+</div>
+</div>
+<!-- Pale Ectoplasm -->
+<div class="bg-surface-container rounded p-space-sm shadow-[4px_4px_0px_#000000] flex flex-col justify-between h-44 group">
+<div class="w-full h-20 rounded bg-tertiary shadow-inner flex items-end p-space-xs">
+<span class="font-label-sm text-label-sm text-on-tertiary">Spectral Glow</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Ecto Tint</h4>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>#BBCE93</span>
+<span>Verification</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Interactive Controls & State Matrix -->
+<section class="space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Section 02 // Interactive Anatomy</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Button Archetypes &amp; Complete State Matrix</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Every button utilizes physical displacement (+2px/+2px on press) and zero-blur cel shadows.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Archetype A: Wax Seal Buttons -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Wax Seal CTA</h3>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 bg-primary-container text-on-primary-container rounded">Primary</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Handcrafted irregular wax roundel. High-stakes deeds and paranormal transactions.</p>
+<div class="space-y-space-sm pt-space-xs">
+<!-- Idle -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Idle</span>
+<button class="relative group inline-flex items-center justify-center w-36 h-12 rounded-full bg-primary-container text-on-surface font-label-lg text-label-lg uppercase tracking-wider shadow-[4px_4px_0px_#3F0A0C] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1 text-primary">local_fire_department</span>
+                Sign Deed
+              </button>
+</div>
+<!-- Hover -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Hover</span>
+<button class="relative inline-flex items-center justify-center w-36 h-12 rounded-full bg-error-container text-on-surface font-label-lg text-label-lg uppercase tracking-wider shadow-[5px_5px_0px_#000000] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1 text-error">local_fire_department</span>
+                Sign Deed
+              </button>
+</div>
+<!-- Pressed -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Pressed</span>
+<button class="relative inline-flex items-center justify-center w-36 h-12 rounded-full bg-primary-container text-on-surface font-label-lg text-label-lg uppercase tracking-wider translate-x-0.5 translate-y-0.5 shadow-[1px_1px_0px_#000000]" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1 text-primary">local_fire_department</span>
+                Sign Deed
+              </button>
+</div>
+<!-- Focused -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Focused</span>
+<button class="relative inline-flex items-center justify-center w-36 h-12 rounded-full bg-primary-container text-on-surface font-label-lg text-label-lg uppercase tracking-wider shadow-[4px_4px_0px_#3F0A0C] outline-none ring-2 ring-secondary ring-offset-2 ring-offset-background" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1 text-primary">local_fire_department</span>
+                Sign Deed
+              </button>
+</div>
+</div>
+</div>
+<!-- Archetype B: Wooden Plaque Buttons -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Wooden Plaque</h3>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 bg-surface-variant text-on-surface-variant rounded">Secondary</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Simulated heavy oak plank with iron nailheads in outer corners.</p>
+<div class="space-y-space-sm pt-space-xs">
+<!-- Idle -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Idle</span>
+<button class="relative inline-flex items-center justify-center px-space-md h-12 rounded bg-surface-container-high text-on-surface font-title-md text-title-md shadow-[3px_3px_0px_#000000]" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mr-2"></span>
+                Inspect Crypt
+                <span class="w-1.5 h-1.5 rounded-full bg-outline ml-2"></span>
+</button>
+</div>
+<!-- Hover -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Hover</span>
+<button class="relative inline-flex items-center justify-center px-space-md h-12 rounded bg-surface-bright text-secondary font-title-md text-title-md shadow-[4px_4px_0px_#000000]" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>
+                Inspect Crypt
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary ml-2"></span>
+</button>
+</div>
+<!-- Pressed -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Pressed</span>
+<button class="relative inline-flex items-center justify-center px-space-md h-12 rounded bg-surface-container-high text-on-surface font-title-md text-title-md translate-x-0.5 translate-y-0.5 shadow-[1px_1px_0px_#000000]" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mr-2"></span>
+                Inspect Crypt
+                <span class="w-1.5 h-1.5 rounded-full bg-outline ml-2"></span>
+</button>
+</div>
+<!-- Focused -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Focused</span>
+<button class="relative inline-flex items-center justify-center px-space-md h-12 rounded bg-surface-container-high text-on-surface font-title-md text-title-md shadow-[3px_3px_0px_#000000] outline-none ring-2 ring-secondary ring-offset-2 ring-offset-background" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-outline mr-2"></span>
+                Inspect Crypt
+                <span class="w-1.5 h-1.5 rounded-full bg-outline ml-2"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Archetype C: Ghost Outline Buttons -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Ghost Button</h3>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 bg-tertiary-container text-tertiary rounded">Subtle / Action</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ethereal dashed outline evoking whispers through cemetery walls.</p>
+<div class="space-y-space-sm pt-space-xs">
+<!-- Idle -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Idle</span>
+<button class="inline-flex items-center gap-space-xs px-space-sm h-12 rounded bg-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-[2px_2px_0px_#000000]" type="button">
+<span class="material-symbols-outlined text-[18px]">hearing</span>
+                Hear the Walls
+              </button>
+</div>
+<!-- Hover -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Hover</span>
+<button class="inline-flex items-center gap-space-xs px-space-sm h-12 rounded bg-surface-container-highest text-tertiary font-label-md text-label-md shadow-[3px_3px_0px_#000000]" type="button">
+<span class="material-symbols-outlined text-[18px]">hearing</span>
+                Hear the Walls
+              </button>
+</div>
+<!-- Active / Spectral Listening -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Active</span>
+<button class="inline-flex items-center gap-space-xs px-space-sm h-12 rounded bg-tertiary-container text-tertiary-fixed font-label-md text-label-md shadow-[2px_2px_0px_#000000] animate-pulse" type="button">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+                Listening (440Hz)...
+              </button>
+</div>
+<!-- Disabled -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">State: Exorcised</span>
+<button class="inline-flex items-center gap-space-xs px-space-sm h-12 rounded bg-surface-container-lowest text-outline-variant font-label-md text-label-md cursor-not-allowed opacity-50" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_off</span>
+                Silent Forever
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Filter Chips & Taxonomy Badges -->
+<section class="space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Section 03 // Necro-Taxonomy</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Filter Chips &amp; Classification Tags</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Interactive pills used in the Great Archive for parcel classification and curse filters.</p>
+</div>
+<div class="bg-surface-container rounded p-space-lg shadow-[4px_4px_0px_#000000] space-y-space-lg">
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Idle Chip -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Idle</span>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md shadow-[2px_2px_0px_#000000] hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">history_edu</span>
+              Pre-Victorian
+            </button>
+</div>
+<!-- Active Chip (Dried Blood) -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-primary block">Active Selected</span>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-container text-on-surface font-label-md text-label-md shadow-[3px_3px_0px_#3F0A0C] ring-1 ring-primary/40" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+              Bloody Mary Haunting
+            </button>
+</div>
+<!-- Hover Simulated -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-secondary block">Hover State</span>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-bright text-secondary font-label-md text-label-md shadow-[4px_4px_0px_#000000] -translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[16px]">church</span>
+              Consecrated Ground
+            </button>
+</div>
+<!-- Rot Green Friendly Ghost Badge -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-tertiary block">Friendly Ghost Tag</span>
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container text-tertiary-fixed font-label-md text-label-md shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[16px]">sentiment_satisfied</span>
+              Loves Gardening (Harmless)
+            </span>
+</div>
+<!-- Disabled Chip -->
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-outline-variant block">Displaced / Exorcised</span>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-lowest text-outline-variant font-label-md text-label-md cursor-not-allowed opacity-60" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+              No Crypt Access
+            </button>
+</div>
+</div>
+<div class="pt-space-md border-t border-surface-variant flex flex-wrap gap-space-xs items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-space-sm">Interactive Tray:</span>
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-on-surface shadow-[2px_2px_0px_#000]">All Manses</button>
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant shadow-[2px_2px_0px_#000] hover:text-on-surface">Secret Oubliettes</button>
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant shadow-[2px_2px_0px_#000] hover:text-on-surface">Cursed Mirrors</button>
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant shadow-[2px_2px_0px_#000] hover:text-on-surface">Poltergeist Kitchens</button>
+<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-container text-tertiary-fixed shadow-[2px_2px_0px_#000]">&lt; 3 Deaths</button>
+</div>
+</div>
+</section>
+<!-- Section 4: Spooky Micro-Components & Sensory Gadgets -->
+<section class="space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Section 04 // Spooky Micro-Components</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Specialized Necrotic Widgets</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Signature elements creating tactile gothic storybook depth.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- 4.1: Ghost Count Badge -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Apparition Census</span>
+<span class="material-symbols-outlined text-primary text-[20px]">group_remove</span>
+</div>
+<div class="flex items-baseline gap-space-sm my-auto">
+<span class="font-display-lg text-display-lg text-primary tracking-tighter drop-shadow-[2px_2px_0px_#000000]">17</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Registered Ghosts</span>
+<span class="font-label-sm text-label-sm text-tertiary">3 Restless • 14 Loitering</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low p-space-xs rounded flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Spectral Density</span>
+<span class="text-secondary font-bold">2.4 / Room</span>
+</div>
+</div>
+<!-- 4.2: Scare-Level Skull Meter -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Scare-Level Meter</span>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-bold">Lethal (5/5)</span>
+</div>
+<!-- Gauge Skull Visualizer -->
+<div class="flex items-center gap-space-xs py-space-xs">
+<!-- Skull 1 Active -->
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-secondary shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[24px]">skull</span>
+</div>
+<!-- Skull 2 Active -->
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-secondary shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[24px]">skull</span>
+</div>
+<!-- Skull 3 Active -->
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-secondary shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[24px]">skull</span>
+</div>
+<!-- Skull 4 Active -->
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-secondary shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[24px]">skull</span>
+</div>
+<!-- Skull 5 Active -->
+<div class="w-10 h-10 rounded bg-error-container flex items-center justify-center text-secondary shadow-[2px_2px_0px_#000000] animate-bounce">
+<span class="material-symbols-outlined text-[24px]">skull</span>
+</div>
+</div>
+<!-- Five Dread Tier Spec -->
+<div class="space-y-1 font-label-sm text-label-sm text-on-surface-variant pt-space-xs">
+<div class="flex justify-between"><span>1 Skull: Mild</span><span class="text-tertiary">Flickering Lamps</span></div>
+<div class="flex justify-between"><span>2 Skulls: Unsettling</span><span class="text-secondary">Cold Breezes</span></div>
+<div class="flex justify-between"><span>3 Skulls: Severe</span><span class="text-primary">Levitating Chairs</span></div>
+<div class="flex justify-between"><span>4 Skulls: Extreme</span><span class="text-primary-container font-bold">Walls Bleeding</span></div>
+<div class="flex justify-between"><span>5 Skulls: Lethal</span><span class="text-error font-bold">Possession Imminent</span></div>
+</div>
+</div>
+<!-- 4.3: Scalable Blood Drip Trim Sample Card -->
+<div class="relative bg-surface-container rounded-xl overflow-hidden shadow-[4px_4px_0px_#000000] flex flex-col">
+<!-- Illustrated Blood Drip Top Border -->
+<div class="w-full h-5 leading-none overflow-hidden text-primary-container">
+<svg class="w-full h-full fill-current" preserveaspectratio="none" viewbox="0 0 400 20">
+<path d="M0,0 L400,0 L400,5 C380,5 375,18 360,18 C345,18 340,4 320,4 C300,4 295,12 280,12 C265,12 260,3 240,3 C220,3 215,20 195,20 C175,20 170,4 150,4 C130,4 125,14 110,14 C95,14 90,6 70,6 C50,6 45,16 30,16 C15,16 10,0 0,0 Z"></path>
+</svg>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase">Scalable SVG Trim</span>
+<span class="material-symbols-outlined text-primary text-[18px]">water_drop</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">The Bleeding Lintel</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Top-hanging drip vectors adhere dynamically to any fluid responsive card width.</p>
+</div>
+<div class="p-space-sm bg-surface-container-low flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Token: .drip-primary</span>
+<span class="font-label-sm text-label-sm text-primary">Dried Blood (#6E1416)</span>
+</div>
+</div>
+</div>
+<!-- 4.4 & 4.5: Inputs, Search Bar, Legal Parchment & Toast Notification -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left Column: Search Bar & Form Input States (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Plaque Inputs &amp; Search Field</h3>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Form Artifacts</span>
+</div>
+<!-- Wooden Plaque Search Bar -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Wooden Plaque Search Input</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 w-2 h-2 rounded-full bg-outline"></span>
+<span class="material-symbols-outlined absolute left-8 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-12 pl-16 pr-12 bg-surface-container-high text-on-surface placeholder:text-outline font-title-md text-title-md rounded shadow-[3px_3px_0px_#000000] focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-background" placeholder="Search crypts, mausoleums, cursed mirrors..." type="text" value="Blackwood Manor"/>
+<span class="material-symbols-outlined absolute right-8 text-tertiary text-[18px]">verified</span>
+<span class="absolute right-3 w-2 h-2 rounded-full bg-outline"></span>
+</div>
+</div>
+<!-- Input States Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs">
+<!-- Idle Input -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex justify-between">
+<span>Input // Idle</span>
+<span class="text-outline">Normal</span>
+</label>
+<input class="w-full h-11 px-space-sm bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md rounded shadow-[2px_2px_0px_#000000] focus:outline-none" placeholder="e.g. Lord Ravenscroft" type="text"/>
+</div>
+<!-- Focused Input -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-secondary flex justify-between">
+<span>Input // Focused</span>
+<span>Amber Glow</span>
+</label>
+<input class="w-full h-11 px-space-sm bg-surface-container-low text-on-surface font-body-md text-body-md rounded shadow-[3px_3px_0px_#000000] outline-none ring-2 ring-secondary ring-offset-1 ring-offset-background" type="text" value="3:00 AM (Witching Hour)"/>
+</div>
+<!-- Error State with Blood Splat Indication -->
+<div class="sm:col-span-2 space-y-1">
+<label class="font-label-sm text-label-sm text-error flex justify-between">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span> Input // Cursed / Error</span>
+<span class="font-label-sm text-label-sm">Requires Salt Seal</span>
+</label>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-10 bg-error-container/30 text-on-surface font-body-md text-body-md rounded ring-1 ring-error shadow-[3px_3px_0px_#93000A] focus:outline-none" type="text" value="UNREGISTERED DEMON PRESENCE"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-error text-[20px]">bloodtype</span>
+</div>
+<p class="font-label-sm text-label-sm text-error">Warning: Exorcist certificate not found on file for this denomination.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Stamped Legal Disclosure & Floating Toast (5 Cols) -->
+<div class="lg:col-span-5 space-y-space-md flex flex-col justify-between">
+<!-- Stamped Disclosure -->
+<div class="relative bg-surface-container-high p-space-md rounded shadow-[4px_4px_0px_#000000] border-2 border-dashed border-outline/40 space-y-space-sm">
+<!-- Diagonal Rubber Stamp -->
+<div class="absolute -right-2 top-4 transform rotate-12 pointer-events-none">
+<div class="px-space-sm py-1 bg-transparent border-4 border-primary text-primary font-label-lg text-label-lg font-bold tracking-widest uppercase opacity-90 shadow-md">
+                DISCLOSED
+              </div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+              Legal Form • Sec. 666-B
+            </div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Ectoplasmic Liability Release</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed font-mono">
+              The buyer acknowledges that ungodly screams originating from the pantry between 02:00 and 04:30 AM do not constitute breach of structural habitability. Exorcisms performed without prior written notice void all warranties.
+            </p>
+<div class="pt-space-xs flex items-center justify-between text-label-sm font-label-sm text-outline">
+<span>Dated: 14 Oct 1894</span>
+<span>Deceased Clerk #41</span>
+</div>
+</div>
+<!-- Toast Notification Artifact -->
+<div class="relative bg-surface-container-highest p-space-sm rounded shadow-[6px_6px_0px_#000000] ring-1 ring-primary/40 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary shadow-[2px_2px_0px_#000000]">
+<span class="material-symbols-outlined text-[20px]">fitbit_push_ups</span>
+</div>
+<div>
+<h5 class="font-title-md text-title-md text-on-surface">Spectral Alert</h5>
+<p class="font-label-sm text-label-sm text-tertiary">Ghost sighted drifting past 2nd floor nursery!</p>
+</div>
+</div>
+<button aria-label="Dismiss Alert" class="text-on-surface-variant hover:text-on-surface p-1" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Accessibility Matrix, Modes & Audio Sensory Control -->
+<section class="space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Section 05 // Sensory &amp; Inclusion</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Accessibility, Modes &amp; Audio Standards</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Ensuring every prospective tenant—mortal, sensitive, or phantom—can navigate effortlessly.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Mode Comparison: Default vs Faint of Heart -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Paranormal Intensity Modes</h3>
+<span class="font-label-sm text-label-sm text-secondary">A/B Spec</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- Mode A: Default Macabre -->
+<div class="bg-surface-container-low rounded p-space-sm space-y-space-xs shadow-[2px_2px_0px_#000000]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Standard Mode</span>
+<span class="material-symbols-outlined text-primary text-[18px]">bloodtype</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Visceral gothic styling with illustrated gore trims, floating specter wobbles, and spine-chilling soundscapes.</p>
+<ul class="font-label-sm text-label-sm text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Blood drip decorative SVGs</li>
+<li>Full low-frequency organ drone</li>
+<li>Wobbly apparition hover drift</li>
+</ul>
+</div>
+<!-- Mode B: Faint of Heart (Tame) -->
+<div class="bg-surface-container-low rounded p-space-sm space-y-space-xs shadow-[2px_2px_0px_#000000] ring-1 ring-tertiary/40">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold">Faint of Heart</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">sentiment_satisfied</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Censors visceral blood drips to elegant clean architectural fillets; swaps scary ghouls for smiling cartoon specters.</p>
+<ul class="font-label-sm text-label-sm text-tertiary space-y-1 list-disc list-inside">
+<li>Blood drips hidden or flat burgundy</li>
+<li>Ambient jumpscares suppressed</li>
+<li>Calm pastel cemetery palette</li>
+</ul>
+</div>
+</div>
+<!-- The Mode Switcher Live Interactive Element -->
+<div class="p-space-sm bg-surface-container-high rounded flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Faint of Heart Protocol</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Censors gory drips &amp; jumpscare triggers</div>
+</div>
+</div>
+<!-- Toggle control -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="faint-toggle" type="checkbox"/>
+<div class="w-14 h-7 bg-surface-container-lowest peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-secondary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-secondary after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-tertiary-container shadow-inner"></div>
+</label>
+</div>
+</div>
+<!-- Keyboard Focus Ring & Audio Controller Spec -->
+<div class="bg-surface-container rounded p-space-md shadow-[4px_4px_0px_#000000] space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Focus Rings &amp; Spectral Audio</h3>
+<span class="font-label-sm text-label-sm text-tertiary">Inclusive Tech</span>
+</div>
+<!-- Focus Demonstrator -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Keyboard Navigation Standard (WCAG 2.4.7)</span>
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="text-body-sm font-body-sm text-on-surface">
+                Focused elements display a strict <span class="text-secondary font-mono">2px Candle Amber</span> ring with a <span class="font-mono text-secondary">2px offset</span> for complete contrast against dark crypt planes.
+              </div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-high text-on-surface font-label-md text-label-md ring-2 ring-secondary ring-offset-2 ring-offset-background whitespace-nowrap shadow-sm">
+                Tab Target Sample
+              </button>
+</div>
+</div>
+<!-- Audio Controller Widget -->
+<div class="space-y-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Spatial Ambience Controller (WebAudio Engine)</span>
+<div class="p-space-md rounded bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-[2px_2px_0px_#000000]">
+<div class="flex items-center gap-space-sm">
+<button class="w-12 h-12 rounded-full bg-primary-container text-on-surface flex items-center justify-center shadow-[3px_3px_0px_#000000] hover:bg-error-container focus:outline-none focus:ring-2 focus:ring-secondary" id="ambience-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[24px]" id="ambience-icon">volume_up</span>
+</button>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface" id="ambience-title">Victorian Manor Wind &amp; Organ</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Binaural 320kbps • Looped</p>
+</div>
+</div>
+<!-- Animated Audio Waveform (Inline SVG) -->
+<div class="flex items-end gap-1 h-8 px-space-sm py-1 bg-surface-container rounded shadow-inner" id="waveform-container">
+<span class="w-1 bg-secondary rounded-full h-3 animate-pulse"></span>
+<span class="w-1 bg-secondary rounded-full h-7 animate-pulse delay-75"></span>
+<span class="w-1 bg-secondary rounded-full h-5 animate-pulse delay-150"></span>
+<span class="w-1 bg-secondary rounded-full h-8 animate-pulse delay-100"></span>
+<span class="w-1 bg-secondary rounded-full h-4 animate-pulse delay-200"></span>
+<span class="w-1 bg-secondary rounded-full h-6 animate-pulse delay-75"></span>
+<span class="w-1 bg-secondary rounded-full h-2 animate-pulse"></span>
+</div>
+</div>
+</div>
+<!-- Reduced Motion Notification Note -->
+<div class="flex items-start gap-space-xs p-space-xs bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary mt-0.5">motion_photos_off</span>
+<span>All floating hauntings automatically honor <code class="text-secondary font-mono">prefers-reduced-motion: reduce</code>, disabling hovering translateY cycles and blood drip ripples.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Live Interactive Sandbox / Card Composite -->
+<section class="space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block">Section 06 // Fully Composed Organism</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">The Standard Haunted Listing Card</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">How all tokens, badges, drip borders, and buttons harmonize on an authentic property showcase.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Live Listing Card Example 1 -->
+<article class="relative flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-[6px_6px_0px_#000000] group transition-transform hover:-translate-y-1">
+<!-- Blood Drip Scalable SVG Border -->
+<div class="w-full h-5 leading-none overflow-hidden text-primary-container z-20">
+<svg class="w-full h-full fill-current" preserveaspectratio="none" viewbox="0 0 400 20">
+<path d="M0,0 L400,0 L400,5 C380,5 375,18 360,18 C345,18 340,4 320,4 C300,4 295,12 280,12 C265,12 260,3 240,3 C220,3 215,20 195,20 C175,20 170,4 150,4 C130,4 125,14 110,14 C95,14 90,6 70,6 C50,6 45,16 30,16 C15,16 10,0 0,0 Z"></path>
+</svg>
+</div>
+<!-- Property Image -->
+<div class="relative h-60 w-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A grand decaying Gothic Victorian mansion perched atop a barren jagged cliff under a stormy moonlit night with eerie warm candlelight glowing from the tall arched windows, illustrated in a rich atmospheric storybook cel-shaded style with deep void blacks and dark crimson undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMK_9m1dHgNKjE_cP4So9XxR1zJGR12mEhWbgrbOYUqjcTFvzZiQwnxO6yl_UMs4I6Ik194E-QdxwiDXYnUzb1ZFG9go2KsN4FG2SmsX1FHPuFcM1IhvqKp4vUyHlSxMG_qtL3-a2Z7aN2iskl8zLfnPh6S8zUCY5EojMJyc0ecTC5H3dNrvl5268eCPdkn_ZBlAD_j842dxe0S2CQDi61tjLZB2c14v5HQMWX6AD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<!-- Badges floating over image -->
+<div class="absolute top-3 left-3 flex flex-wrap gap-1">
+<span class="px-space-xs py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm shadow-[2px_2px_0px_#000000]">
+                Severe Spectral Activity
+              </span>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container text-tertiary-fixed font-label-sm text-label-sm shadow-[2px_2px_0px_#000000]">
+                Organ Included
+              </span>
+</div>
+<!-- Ghost Count Badge -->
+<div class="absolute bottom-3 right-3 px-space-xs py-1 bg-surface-container-highest/90 backdrop-blur-sm rounded shadow-[2px_2px_0px_#000000] flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="font-label-sm text-label-sm font-bold">12 Residents</span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Shrouded Valley, MA</span>
+<!-- Scare Meter -->
+<div class="flex text-secondary text-[16px]">
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px] text-outline">skull</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Blackwood Crypt-Manse</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+                Features authentic pre-revolutionary catacombs, cold spots in the master bedroom, and recurring footsteps on attic floorboards.
+              </p>
+</div>
+<!-- Price & Button Footer -->
+<div class="pt-space-xs border-t border-surface-variant flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Haunt Price</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold">666 Gold Florins</span>
+</div>
+<button class="inline-flex items-center justify-center px-space-md h-11 rounded-full bg-primary-container text-on-surface font-label-md text-label-md uppercase tracking-wider shadow-[3px_3px_0px_#3F0A0C] hover:bg-error-container focus:outline-none focus:ring-2 focus:ring-secondary transition-all" type="button">
+                Book Seance
+              </button>
+</div>
+</div>
+</article>
+<!-- Live Listing Card Example 2 -->
+<article class="relative flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-[6px_6px_0px_#000000] group transition-transform hover:-translate-y-1">
+<!-- Blood Drip Scalable SVG Border -->
+<div class="w-full h-5 leading-none overflow-hidden text-primary-container z-20">
+<svg class="w-full h-full fill-current" preserveaspectratio="none" viewbox="0 0 400 20">
+<path d="M0,0 L400,0 L400,5 C380,5 375,18 360,18 C345,18 340,4 320,4 C300,4 295,12 280,12 C265,12 260,3 240,3 C220,3 215,20 195,20 C175,20 170,4 150,4 C130,4 125,14 110,14 C95,14 90,6 70,6 C50,6 45,16 30,16 C15,16 10,0 0,0 Z"></path>
+</svg>
+</div>
+<div class="relative h-60 w-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dilapidated gloomy gothic manor overgrown with dark weeping willow trees and thick creeping ivy shrouded in a dense emerald spectral mist with subtle ghostly silhouettes floating peacefully above the roof, illustrated in stylized cel-shading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChUP9wqGQ0lQ1vOyVIhxUIl8pJ0EqmfDcEm4ZRBXJ1b184vO-tDLCU3jirIP5LkGHqUnD6aLLvE0e--5edclBQ7Rbmxx2cMVPiduReIZhcBxxmmynOBy4IUOulZnJtncUMcKa14dxq8LSBJbBxgBLJVYE_QXok-bGR4SMuqexZ_ZHpGYWPgO3MKEDA4_MAZdTzLr7hi9jxNYKWG73RKUCGvIHLJLGEN6hvsyah2pQM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1">
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container text-tertiary font-label-sm text-label-sm shadow-[2px_2px_0px_#000000]">
+                Quiet Apparitions Only
+              </span>
+</div>
+<div class="absolute bottom-3 right-3 px-space-xs py-1 bg-surface-container-highest/90 backdrop-blur-sm rounded shadow-[2px_2px_0px_#000000] flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">sentiment_satisfied</span>
+<span class="font-label-sm text-label-sm font-bold">2 Gentle Specters</span>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Willow Creek, VT</span>
+<div class="flex text-secondary text-[16px]">
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px] text-outline">skull</span>
+<span class="material-symbols-outlined text-[16px] text-outline">skull</span>
+<span class="material-symbols-outlined text-[16px] text-outline">skull</span>
+<span class="material-symbols-outlined text-[16px] text-outline">skull</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">The Weeping Solarium</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+                Enclosed botanical conservatory haunted exclusively by a Victorian botanist who gently repots nocturnal ferns.
+              </p>
+</div>
+<div class="pt-space-xs border-t border-surface-variant flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Haunt Price</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold">420 Gold Florins</span>
+</div>
+<button class="inline-flex items-center justify-center px-space-md h-11 rounded bg-surface-container-high text-on-surface font-title-md text-title-md shadow-[3px_3px_0px_#000000] hover:bg-surface-bright focus:outline-none focus:ring-2 focus:ring-secondary transition-all" type="button">
+                Inspect Parcel
+              </button>
+</div>
+</div>
+</article>
+<!-- Live Listing Card Example 3 (Extreme / Blood-Pact Required) -->
+<article class="relative flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-[6px_6px_0px_#000000] group transition-transform hover:-translate-y-1 ring-1 ring-primary/40">
+<div class="w-full h-5 leading-none overflow-hidden text-primary-container z-20">
+<svg class="w-full h-full fill-current" preserveaspectratio="none" viewbox="0 0 400 20">
+<path d="M0,0 L400,0 L400,5 C380,5 375,18 360,18 C345,18 340,4 320,4 C300,4 295,12 280,12 C265,12 260,3 240,3 C220,3 215,20 195,20 C175,20 170,4 150,4 C130,4 125,14 110,14 C95,14 90,6 70,6 C50,6 45,16 30,16 C15,16 10,0 0,0 Z"></path>
+</svg>
+</div>
+<div class="relative h-60 w-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An imposing obsidian gothic tower with gargoyles and shattered stained glass windows, surrounded by a swirling ring of blood-red mist and flying ravens under a blood moon, rendered in dramatic storybook darkness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoEOAXpTyFogyo4_4yxa4-N1ZWVt6hK8txFUh4TyUQLHHgcvD98CE4lhIxKYggUz9au5Tgswps7Q6Pk8u64oC8XgCmDdlliNkgnkvPCeDmF6SD1-vsWeN1JqN1SZdwHlQDZvz-P5IOm6B6aD-oeACKsQ8qX1UpO26UZtrMPRY7DYtTsa3DgTPIP-sh5tiSstfdjJmWeRSzoUGXOoZki4BdG06phHsuikBQg8q7X0ih"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-3 left-3 flex flex-wrap gap-1">
+<span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold shadow-[2px_2px_0px_#000000]">
+                Blood-Pact Mandatory
+              </span>
+</div>
+<div class="absolute bottom-3 right-3 px-space-xs py-1 bg-surface-container-highest/90 backdrop-blur-sm rounded shadow-[2px_2px_0px_#000000] flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span class="font-label-sm text-label-sm font-bold">40+ Malevolent</span>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Barrow-Downs, RI</span>
+<div class="flex text-primary text-[16px]">
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+<span class="material-symbols-outlined text-[16px]">skull</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Oubliette of Lord Valerius</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+                Subterranean dungeon with continuous cold breeze and self-locking rusted cell gates. Not inspected by the Living Clergy.
+              </p>
+</div>
+<div class="pt-space-xs border-t border-surface-variant flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Haunt Price</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">1,300 Florins</span>
+</div>
+<button class="inline-flex items-center justify-center px-space-md h-11 rounded-full bg-primary-container text-on-surface font-label-lg text-label-lg uppercase tracking-wider shadow-[3px_3px_0px_#3F0A0C] hover:bg-error-container focus:outline-none focus:ring-2 focus:ring-secondary transition-all" type="button">
+                Enter Crypt
+              </button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Interactive Client-side Script for Micro-interactions -->
+<script>
+    (function initCodexSystem() {
+      // Ambience Controller Toggle
+      const ambienceBtn = document.getElementById('ambience-toggle-btn');
+      const ambienceIcon = document.getElementById('ambience-icon');
+      const ambienceTitle = document.getElementById('ambience-title');
+      const waveform = document.getElementById('waveform-container');
+      let isPlaying = true;
+
+      if (ambienceBtn) {
+        ambienceBtn.addEventListener('click', function() {
+          isPlaying = !isPlaying;
+          if (isPlaying) {
+            ambienceIcon.textContent = 'volume_up';
+            ambienceTitle.textContent = 'Victorian Manor Wind & Organ';
+            waveform.classList.remove('opacity-20');
+            ambienceBtn.classList.remove('bg-surface-variant');
+            ambienceBtn.classList.add('bg-primary-container');
+          } else {
+            ambienceIcon.textContent = 'volume_off';
+            ambienceTitle.textContent = 'Spectral Silence Engaged';
+            waveform.classList.add('opacity-20');
+            ambienceBtn.classList.remove('bg-primary-container');
+            ambienceBtn.classList.add('bg-surface-variant');
+          }
+        });
+      }
+
+      // Faint of Heart Toggle Simulation
+      const faintToggle = document.getElementById('faint-toggle');
+      if (faintToggle) {
+        faintToggle.addEventListener('change', function(e) {
+          const drips = document.querySelectorAll('svg path');
+          if (e.target.checked) {
+            // Tame Mode: soften drip curves visually
+            drips.forEach(p => p.setAttribute('d', 'M0,0 L400,0 L400,6 L0,6 Z'));
+          } else {
+            // Restore visceral drip paths
+            drips.forEach(p => p.setAttribute('d', 'M0,0 L400,0 L400,5 C380,5 375,18 360,18 C345,18 340,4 320,4 C300,4 295,12 280,12 C265,12 260,3 240,3 C220,3 215,20 195,20 C175,20 170,4 150,4 C130,4 125,14 110,14 C95,14 90,6 70,6 C50,6 45,16 30,16 C15,16 10,0 0,0 Z'));
+          }
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest relative overflow-hidden mt-space-xl"><div class="w-full h-1 bg-surface-variant/40"></div><div class="w-full px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg mb-space-xl"><div class="space-y-space-sm md:col-span-2"><div class="flex items-center gap-space-sm"><img alt="Nevermore Estates Brand Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDQo4ECkvk8wjGrAnuBTRZs7HiLVbapNU3K2MLYBy0FXuDWOrNEAsbes_lZbMkIrAfrlff2y6zyLkOpR_tTDdAPlWkQwb-G7ewhedfAvHD7q9n1Iu7XJfV1LtjShn-rl6MM0vlDLSajHdbKuNYDPnTR31lGSqLVOYRvEzoB9eBce0-iKph0JEneMQYTlgVSgwQYEzBAiZPUPk5arvy2PCIhECjBbRw3g1HYzBHTbGZdKQ"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Nevermore Estates</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-md">Brokering prestigious spectral domiciles, cursed manses, and prime ossuary acreage since the Great Victorian Unrest.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs bg-tertiary-container rounded text-on-tertiary-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span>Certified Necropolitical Sanctuary</div></div><div class="space-y-space-sm"><h4 class="font-label-lg text-label-lg text-secondary uppercase tracking-widest">Crypt Vault</h4><ul class="space-y-space-xs"><li class="font-body-md text-body-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="listings" href="#">Haunted Listings</a></li><li class="font-body-md text-body-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="schedule-viewing" href="#">Book Seance Viewing</a></li><li class="font-body-md text-body-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="residents-graveyard" href="#">Apparition Registry</a></li><li class="font-body-md text-body-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="component-system" href="#">Codex of Elements</a></li></ul></div><div class="space-y-space-sm"><h4 class="font-label-lg text-label-lg text-secondary uppercase tracking-widest">Banishment &amp; Legal</h4><ul class="space-y-space-xs"><li class="font-body-md text-body-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="404-chamber" href="#">The Lost Catacomb</a></li><li class="font-body-md text-body-md"><span class="text-on-surface-variant">Exorcism Indemnity</span></li><li class="font-body-md text-body-md"><span class="text-on-surface-variant">Poltergeist Disclosure Act</span></li><li class="font-body-md text-body-md"><span class="text-on-surface-variant">Blood-Pact Protocol</span></li></ul></div></div><div class="pt-space-lg bg-surface-container-lowest flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-label-sm text-label-sm text-on-surface-variant max-w-2xl">© 1887-2025 Nevermore Estates Inc. Not responsible for apparitions, icy drafts, unexplained organ music, or missing tenants.</p><div class="flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-tertiary">shield</span>Salt-Circle Protected</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">auto_fix_high</span>Curse Inspected</span></div></div></div></footer></body></html>

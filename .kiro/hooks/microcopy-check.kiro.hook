@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Microcopy check",
+  "description": "Rewrite generic UI text in character.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "frontend/src/pages/**/*.tsx",
+      "frontend/src/components/**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review user-facing strings in the changed file. Flag generic UI text such as 'Submit', 'Error', 'No results', 'Loading', 'Cancel', 'Save'. Rewrite each in character (dread with charm, see .kiro/steering/product.md) while keeping it clear and accessible. Apply the edits and list them briefly."
+  }
+}

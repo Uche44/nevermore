@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Test-on-change",
+  "description": "Run the property-based and unit tests when the filter engine, schemas or seed data change.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "frontend/src/lib/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "cd frontend && npm test --silent"
+  }
+}

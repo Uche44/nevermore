@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+.vercel/
+test-results/
+playwright-report/
+# NOTE: never ignore .kiro/

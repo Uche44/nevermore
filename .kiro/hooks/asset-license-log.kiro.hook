@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Asset license log",
+  "description": "New files in frontend/public must be logged in ASSETS.md.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      "frontend/public/**"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new file was added under frontend/public. Ask the user for its source URL and license (it must be original, procedural, or CC0), then append a row to ASSETS.md. Do not guess the license."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Palette police",
+  "description": "Flag hex colors outside the design-system palette and --blood-dry used for small text.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "frontend/src/**/*.css",
+      "frontend/src/**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the changed file against .kiro/steering/design-system.md. Flag any hex color outside the palette tokens (outside token definitions and SVG illustration art that is intentionally colored from palette tints) and any use of --blood-dry for body or small text. Replace with tokens (--blood-wet or --bone for red text). Report briefly."
+  }
+}
