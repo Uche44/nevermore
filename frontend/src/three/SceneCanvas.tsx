@@ -28,7 +28,7 @@ function CameraRig({ animated }: { animated: boolean }) {
 }
 
 /** Reports when the first ~1.5 seconds of frames average slower than ~22 fps. */
-function PerfGuard({ onSlow }: { onSlow: () => void }) {
+export function PerfGuard({ onSlow }: { onSlow: () => void }) {
   const n = useRef(0)
   const total = useRef(0)
   const done = useRef(false)

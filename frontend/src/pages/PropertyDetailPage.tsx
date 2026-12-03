@@ -2,12 +2,14 @@ import { Link, useParams } from 'react-router-dom'
 import { BloodDripTrim } from '../components/BloodDripTrim'
 import { BookingForm } from '../components/BookingForm'
 import { Ghost } from '../components/Ghost'
+import { HouseExplorer } from '../components/interior/HouseExplorer'
 import { HouseIllustration, isHouseId } from '../components/HouseIllustration'
 import { PropertyCard } from '../components/PropertyCard'
 import { StampBadge } from '../components/StampBadge'
 import { SkullMeter } from '../components/SkullMeter'
 import { getProperty, getSimilar } from '../lib/data'
 import { formatPrice } from '../lib/dates'
+import { getLayout } from '../lib/houseLayouts'
 import type { Resident } from '../lib/schemas'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -48,9 +50,13 @@ export function PropertyDetailPage() {
       </nav>
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div className="flex flex-col gap-8">
-          <div className="overflow-hidden rounded-xl border-2 border-crust shadow-cel">
-            {isHouseId(p.id) && <HouseIllustration id={p.id} className="aspect-[3/2] w-full" />}
-          </div>
+          {getLayout(p.id) ? (
+            <HouseExplorer property={p} />
+          ) : (
+            <div className="overflow-hidden rounded-xl border-2 border-crust shadow-cel">
+              {isHouseId(p.id) && <HouseIllustration id={p.id} className="aspect-[3/2] w-full" />}
+            </div>
+          )}
 
           <header className="flex flex-wrap items-end justify-between gap-4">
             <div>

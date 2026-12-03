@@ -77,7 +77,7 @@ const BLACKWOOD: HouseLayout = LayoutSchema.parse({
         p('rug', -0.5, 0.6),
         p('candle', 0.4, -1.9, { y: 0.8 }),
       ],
-      ghostAnchors: [[-1.6, 0.4]],
+      ghostAnchors: [[-1.6, -0.2]],
     },
     {
       id: 'hall',
@@ -94,7 +94,7 @@ const BLACKWOOD: HouseLayout = LayoutSchema.parse({
         p('rug', 0, 0.6),
         p('candle', 2.3, -2.1, { y: 0 }),
       ],
-      ghostAnchors: [[-0.4, 1.1]],
+      ghostAnchors: [[-0.4, -0.3]],
     },
     {
       id: 'dining',
@@ -114,7 +114,7 @@ const BLACKWOOD: HouseLayout = LayoutSchema.parse({
         p('window', 2.0, -2.45, { y: 1.7 }),
         p('candle', 0.5, 0.2, { y: 0.9 }),
       ],
-      ghostAnchors: [[-1.7, 1.2], [1.6, -1.0]],
+      ghostAnchors: [[-1.9, -0.2], [1.9, -0.9]],
     },
     {
       id: 'nursery',
@@ -130,7 +130,7 @@ const BLACKWOOD: HouseLayout = LayoutSchema.parse({
         p('rug', 0.2, 0.7, { scale: 0.9 }),
         p('candle', 1.8, -1.7, { y: 0.6 }),
       ],
-      ghostAnchors: [[0.4, 0.5]],
+      ghostAnchors: [[0.4, -0.4]],
     },
     {
       id: 'music',
@@ -147,7 +147,7 @@ const BLACKWOOD: HouseLayout = LayoutSchema.parse({
         p('portrait', 2.2, -2.45, { y: 2.0 }),
         p('candle', 2.2, -1.2, { y: 0 }),
       ],
-      ghostAnchors: [[-0.8, 0.9], [1.4, 0.7]],
+      ghostAnchors: [[-1.5, -0.6], [1.7, -0.3]],
     },
   ],
   residentRoom: {
