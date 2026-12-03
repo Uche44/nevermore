@@ -11,7 +11,7 @@ interface Sample {
  * the synthesized effect in `synth.ts` plays instead. Every file here must be logged in ASSETS.md.
  */
 export const SAMPLES: Partial<Record<SoundName, Sample>> = {
-  whisper: { url: '/audio/whispers.mp3', volume: 0.6 },
+  whisper: { url: '/audio/whispers.mp3', volume: 0.4 },
 }
 
 /** Volume is kept inside [0, 1] so a typo cannot blow out the speakers. */
