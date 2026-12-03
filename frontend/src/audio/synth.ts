@@ -1,0 +1,108 @@
+import type { SoundName } from '../lib/settings'
+
+/** Short sound effects synthesized with Web Audio. No files, so no licenses to track. */
+type Effect = (ctx: AudioContext, out: AudioNode, t: number) => void
+
+function noise(ctx: AudioContext, seconds: number): AudioBufferSourceNode {
+  const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seconds), ctx.sampleRate)
+  const d = buf.getChannelData(0)
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  return src
+}
+
+function env(ctx: AudioContext, out: AudioNode, t: number, peak: number, attack: number, dur: number): GainNode {
+  const g = ctx.createGain()
+  g.gain.setValueAtTime(0.0001, t)
+  g.gain.exponentialRampToValueAtTime(peak, t + attack)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+  g.connect(out)
+  return g
+}
+
+export const EFFECTS: Record<SoundName, Effect> = {
+  creak(ctx, out, t) {
+    const o = ctx.createOscillator()
+    o.type = 'sawtooth'
+    o.frequency.setValueAtTime(95, t)
+    o.frequency.linearRampToValueAtTime(52, t + 1.5)
+    const lfo = ctx.createOscillator()
+    const lfoGain = ctx.createGain()
+    lfo.frequency.value = 17
+    lfoGain.gain.value = 14
+    lfo.connect(lfoGain).connect(o.frequency)
+    const f = ctx.createBiquadFilter()
+    f.type = 'bandpass'
+    f.Q.value = 6
+    f.frequency.setValueAtTime(320, t)
+    f.frequency.linearRampToValueAtTime(900, t + 1.5)
+    o.connect(f).connect(env(ctx, out, t, 0.25, 0.25, 1.6))
+    o.start(t)
+    lfo.start(t)
+    o.stop(t + 1.7)
+    lfo.stop(t + 1.7)
+  },
+  boing(ctx, out, t) {
+    const o = ctx.createOscillator()
+    o.type = 'sine'
+    o.frequency.setValueAtTime(180, t)
+    o.frequency.exponentialRampToValueAtTime(520, t + 0.08)
+    o.frequency.exponentialRampToValueAtTime(210, t + 0.34)
+    o.connect(env(ctx, out, t, 0.3, 0.02, 0.38))
+    o.start(t)
+    o.stop(t + 0.4)
+  },
+  whoosh(ctx, out, t) {
+    const n = noise(ctx, 1)
+    const f = ctx.createBiquadFilter()
+    f.type = 'bandpass'
+    f.Q.value = 1.2
+    f.frequency.setValueAtTime(350, t)
+    f.frequency.exponentialRampToValueAtTime(2200, t + 0.45)
+    f.frequency.exponentialRampToValueAtTime(400, t + 0.95)
+    n.connect(f).connect(env(ctx, out, t, 0.3, 0.4, 1))
+    n.start(t)
+  },
+  heartbeat(ctx, out, t) {
+    for (const dt of [0, 0.22]) {
+      const o = ctx.createOscillator()
+      o.frequency.setValueAtTime(62, t + dt)
+      o.frequency.exponentialRampToValueAtTime(40, t + dt + 0.18)
+      o.connect(env(ctx, out, t + dt, 0.6, 0.02, 0.2))
+      o.start(t + dt)
+      o.stop(t + dt + 0.25)
+    }
+  },
+  stamp(ctx, out, t) {
+    const o = ctx.createOscillator()
+    o.frequency.setValueAtTime(120, t)
+    o.frequency.exponentialRampToValueAtTime(45, t + 0.15)
+    o.connect(env(ctx, out, t, 0.7, 0.005, 0.22))
+    o.start(t)
+    o.stop(t + 0.25)
+    const n = noise(ctx, 0.1)
+    n.connect(env(ctx, out, t, 0.25, 0.003, 0.08))
+    n.start(t)
+  },
+  rustle(ctx, out, t) {
+    const n = noise(ctx, 0.3)
+    const f = ctx.createBiquadFilter()
+    f.type = 'highpass'
+    f.frequency.value = 3200
+    n.connect(f).connect(env(ctx, out, t, 0.12, 0.05, 0.28))
+    n.start(t)
+  },
+  giggle(ctx, out, t) {
+    for (let i = 0; i < 4; i++) {
+      const o = ctx.createOscillator()
+      o.type = 'triangle'
+      const at = t + i * 0.11
+      o.frequency.setValueAtTime(620 + i * 40, at)
+      o.frequency.exponentialRampToValueAtTime(930 + i * 30, at + 0.07)
+      o.connect(env(ctx, out, at, 0.12, 0.01, 0.09))
+      o.start(at)
+      o.stop(at + 0.1)
+    }
+  },
+}

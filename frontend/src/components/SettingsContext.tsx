@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { sound } from '../audio/SoundManager'
 import { DEFAULT_SETTINGS, motionAllowed, type Settings } from '../lib/settings'
 
 const KEY = 'nevermore.settings.v1'
@@ -42,6 +43,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const settings: Settings = { ...DEFAULT_SETTINGS, ...saved, reducedMotion }
   const motion = motionAllowed(settings)
+
+  useEffect(() => {
+    sound.setSettings({ faint: saved.faint, muted: saved.muted, reducedMotion })
+  }, [saved.faint, saved.muted, reducedMotion])
 
   useEffect(() => {
     const el = document.documentElement

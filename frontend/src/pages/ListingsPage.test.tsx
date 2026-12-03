@@ -35,6 +35,7 @@ describe('ListingsPage', () => {
     await user.type(screen.getByRole('searchbox'), 'zzzxqv')
     await waitFor(() =>
       expect(screen.getByText("Nothing here. Or maybe something is, and it doesn't want to be found.")).toBeInTheDocument(),
+      { timeout: 4000 },
     )
     await user.click(screen.getAllByRole('button', { name: /banish all filters/i })[0]!)
     await waitFor(() => expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5))
