@@ -1,12 +1,12 @@
 # Tasks: Deploy and submission
 
-- [ ] README with run/test/deploy and judge notes
+- [x] README with run/test/deploy and judge notes
 - [x] `vercel.json` SPA rewrite
 - [ ] Deploy and test from a clean browser profile
-- [ ] Verify LICENSE in About and `.kiro` tracked (`git ls-files .kiro`)
-- [ ] Complete ASSETS.md audit
-- [ ] Create custom agents `art-director` and `qa-auditor`
+- [x] Verify LICENSE in About and `.kiro` tracked (`git ls-files .kiro`)
+- [x] Complete ASSETS.md audit
+- [x] Create custom agents `art-director` and `qa-auditor`
 - [ ] Demo script and recording
-- [ ] `KIRO_WRITEUP.md`
+- [x] `KIRO_WRITEUP.md`
 - [ ] Blog post and social post (#KiroweenHackathon26)
 - [ ] Final pass against hackathon-rules.md
