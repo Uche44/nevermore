@@ -38,3 +38,20 @@ Running log for the Kiroween 2026 write-up. Append as we build.
 ## Custom agents
 - `art-director` (`.kiro/agents/art-director.md`, read-only): reviewed the portraits and the card blood trim against `design-system.md`. It found streaks that carry no meaning, a conflict between temperament ring colors and the one-accent rule, a pointer listener per portrait that re-renders every frame, an off-scale font size, background hatch that is too thin at small sizes, and a squashed border on the scaled streak. Everything is a concrete file and line.
 - `qa-auditor` (`.kiro/agents/qa-auditor.md`, report-only): ran typecheck, lint, tests and build (all pass: 192 tests) and produced a pass/fail table. It found a missing `KIRO_WRITEUP.md`, a stale README, no Playwright smoke test, `favicon.svg` missing from `ASSETS.md`, `lib/` files that import React or the DOM, and a whoosh sound that plays under Faint of Heart.
+
+## Submission answer: how the project meets the Kiro requirement
+Kiro drove the whole build. I used **Kiro CLI** as my build environment. It wrote the code, ran the tests, typechecker and linter, and used a browser for screenshots. It kept the specs and this log up to date. The order was always steering first, then specs, hooks and agents, then code, tests and screenshots.
+
+**Steering** (`.kiro/steering/`, 8 docs). Product, design system, accessibility, tech stack, project structure, audio, testing and hackathon rules. They are always-on rules. Every task followed the same palette tokens, type scale, "spooky must mean something" rule, frontend-only constraint and accessibility checklist (reduced motion, Faint of Heart, mute). When a rule had to change, the steering doc changed with it.
+
+**Specs** (`.kiro/specs/`, 11 specs). Each feature has EARS requirements, a design and a task list: data layer, filter engine, listings, property detail, booking, ghost component, 3D landing, audio, accessibility, house interiors in 3D, and deploy. The house-interiors spec required a room for every resident, and that became tests run for every house. That is why adding four more 3D houses was mostly data plus an exterior. Features I built without a spec (the blood trim and the portraits) later needed fixes that a spec would have caught up front.
+
+**Hooks** (`.kiro/hooks/`, 6). Test-on-change runs the suite when `lib/` changes. Palette police checks edited components against the design-system palette. Reduced-motion guard checks that new animation, camera moves, flashes and sounds respect reduced motion, Faint of Heart and mute. Microcopy check flags generic UI text such as "Submit". Asset license log asks for a source and licence when a file is added to `public/`. Usage-log reminder appends to this log after each spec task.
+
+**Custom agents** (`.kiro/agents/`). `art-director` is a read-only visual critic. It judges art and UI against the design system, and its review led to real fixes: blood tied to scare level, one shared pointer listener for the portraits, and a trail animation that no longer squashes its border. `qa-auditor` is a report-only gate that runs typecheck, lint, tests and build. It also checks accessibility, the submission checklist and asset coverage. Its audit led to a Playwright smoke suite, `lib/` made pure again, the whoosh sound gated under Faint of Heart, and a complete README.
+
+**MCP** (`.kiro/settings/mcp.json`). Context7 serves current library docs. Playwright automates the browser. Fetch reads web pages. The Playwright MCP server could not find Chrome on my machine, so I ran Playwright directly against system Chromium for screenshots and checks.
+
+**Property-based testing** (fast-check with Vitest). Properties cover filtering, sorting, search safety, ghost schedules across midnight, the jump-scare policy, sound planning, booking validation, the camera path, blood-streak generation and audio slicing. Most pass on the first run, so they act as guardrails. They also work as change detectors: when whispers became the main room sound, the old sound-plan properties failed at once and pointed at exactly that change. About 190 tests in total.
+
+**Powers.** No Powers were used.
