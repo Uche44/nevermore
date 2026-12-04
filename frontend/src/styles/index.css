@@ -312,7 +312,7 @@ html[data-faint='on'] .drips {
 
 /* Blood running down card art (see BloodRuns.tsx). Sits in the art box and is clipped to it at the bottom, so it never reaches text.
    Per streak: the trail creeps down, a bulb swells at the tip, the drop lets go and falls with gravity, the thread draws back.
-   Lengths are unitless px numbers from CSS vars (--l0, --l1, --w, --fall); one cycle is --d. Only transforms and opacity animate. */
+   Lengths are unitless px numbers from CSS vars (--l0, --l1, --w, --fall); one cycle is --d. The trail grows by height (it is tiny and absolutely positioned, so the border and rounded tip stay crisp); everything else is transform and opacity. */
 .blood-runs {
   position: absolute;
   inset: 0;
@@ -339,11 +339,9 @@ html[data-faint='on'] .drips {
   top: -6px;
   left: calc(var(--w) * -0.5px);
   width: calc(var(--w) * 1px);
-  height: calc((var(--l1) + 4) * 1px);
+  height: calc((var(--l0) + 4) * 1px);
   border-top: 0;
   border-radius: 0 0 3px 3px;
-  transform-origin: 50% 0;
-  transform: scaleY(calc(var(--l0) / var(--l1)));
 }
 .run-trail::after {
   /* wet highlight down one side */
@@ -376,10 +374,10 @@ html[data-faint='on'] .drips {
 }
 
 @keyframes run-trail {
-  0% { transform: scaleY(calc(var(--l0) / var(--l1))); animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }
-  72% { transform: scaleY(1); animation-timing-function: ease-in; }
-  82% { transform: scaleY(calc((var(--l0) + (var(--l1) - var(--l0)) * 0.3) / var(--l1))); animation-timing-function: ease-out; }
-  100% { transform: scaleY(calc(var(--l0) / var(--l1))); }
+  0% { height: calc((var(--l0) + 4) * 1px); animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }
+  72% { height: calc((var(--l1) + 4) * 1px); animation-timing-function: ease-in; }
+  82% { height: calc((var(--l0) + (var(--l1) - var(--l0)) * 0.3 + 4) * 1px); animation-timing-function: ease-out; }
+  100% { height: calc((var(--l0) + 4) * 1px); }
 }
 @keyframes run-bulb {
   0% { transform: translateY(calc(var(--l0) * 1px)) scale(0.8, 0.8); opacity: 1; animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1); }

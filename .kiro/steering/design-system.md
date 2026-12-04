@@ -17,8 +17,8 @@ Reference: `design/nevermore_estates/DESIGN.md` and the mockups in `design/*/scr
 | `--crust` | #3F0A0C | shadows, red borders |
 | `--rust` | #8A3A22 | thin outline on drips |
 | `--blood-wet` | #B01E23 | hover state and small red text only |
-| `--candle` | #C99A3B | one lit window or lamp per screen, sparing |
-| `--rot` | #5B6B3A | harmless/lonely ghost tag only |
+| `--candle` | #C99A3B | one lit window or lamp per screen, sparing. Also the thin temperament ring on a mischievous resident's portrait (see product.md) |
+| `--rot` | #5B6B3A | harmless/lonely ghost tag only. Also the thin temperament ring on a lonely resident's portrait |
 | `--ecto` | #C8D8A0 | text on `--rot` surfaces only (from component sheet) |
 
 **Contrast:** never use `--blood-dry` for body or small text. Any red text is `--blood-wet` or `--bone`. Candle amber is not for every price; one accent per screen.

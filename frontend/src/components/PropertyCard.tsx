@@ -16,7 +16,7 @@ export function PropertyCard({ property: p }: { property: Property }) {
       <BloodDripTrim />
       <div className="relative mt-5 aspect-[3/2] border-y-2 border-void">
         <div className="size-full overflow-hidden">{isHouseId(p.id) && <HouseIllustration id={p.id} className="size-full" />}</div>
-        <BloodRuns seed={p.id} />
+        {!harmless && <BloodRuns seed={p.id} count={p.scareLevel} />}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -25,9 +25,9 @@ export function PropertyCard({ property: p }: { property: Property }) {
               {p.name}
             </Link>
           </h2>
-          <p className="font-display text-lg font-bold text-bone">{formatPrice(p.price)}</p>
+          <p className="font-display text-xl font-bold text-bone">{formatPrice(p.price)}</p>
         </div>
-        <p className="font-mono text-[11px] uppercase tracking-wider text-smoke">
+        <p className="font-mono text-xs uppercase tracking-wider text-smoke">
           Circa {p.builtYear} · {eraOf(p.builtYear)} · {p.location}
         </p>
         <p className="font-mono text-xs text-bone">

@@ -19,7 +19,7 @@ export function Patterns({ ids }: { ids: PatternIds }) {
         <line x1="0" y1="0" x2="0" y2="1.6" stroke={PAPER} strokeWidth="0.9" opacity="0.7" />
       </pattern>
       <pattern id={ids.bg} width="3.2" height="3.2" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="0" x2="0" y2="3.2" stroke={INK} strokeWidth="0.55" opacity="0.5" />
+        <line x1="0" y1="0" x2="0" y2="3.2" stroke={INK} strokeWidth="0.8" opacity="0.45" />
       </pattern>
       <pattern id={ids.ck} width="4" height="4" patternUnits="userSpaceOnUse">
         <rect width="2" height="2" fill={INK} />

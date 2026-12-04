@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { faceMetrics, facePath } from '../lib/portraitGeometry'
 import { expressionFor, portraitSpec } from '../lib/portraitSpecs'
 import type { Temperament } from '../lib/schemas'
@@ -11,6 +11,7 @@ import { Hat } from './portrait/Hats'
 import { Patterns } from './portrait/ink'
 import { INK, PAPER, line, type PatternIds, type Tone } from './portrait/inkTokens'
 import { useSettings } from './SettingsContext'
+import { usePointerLook } from './usePointerLook'
 import { useMotionAllowed } from './useMotionAllowed'
 
 interface Props {
@@ -47,28 +48,7 @@ export function Portrait({ id, name, temperament, size = 96, decorative = false 
   const [look, setLook] = useState<Look>({ x: 0, y: 0 })
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
 
-  useEffect(() => {
-    if (!motion) return
-    let raf = 0
-    const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const el = svgRef.current
-        if (!el) return
-        const r = el.getBoundingClientRect()
-        const dx = e.clientX - (r.left + r.width / 2)
-        const dy = e.clientY - (r.top + r.height / 2)
-        const len = Math.hypot(dx, dy) || 1
-        const k = Math.min(1, len / 200)
-        setLook({ x: (dx / len) * MAX_LOOK * k, y: (dy / len) * MAX_LOOK * k })
-      })
-    }
-    window.addEventListener('pointermove', onMove)
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      cancelAnimationFrame(raf)
-    }
-  }, [motion])
+  usePointerLook(svgRef, motion, MAX_LOOK, (x, y) => setLook({ x, y }))
 
   const spec = portraitSpec(id)
   const m = faceMetrics(spec)
@@ -94,7 +74,7 @@ export function Portrait({ id, name, temperament, size = 96, decorative = false 
       role={decorative ? undefined : 'img'}
       aria-hidden={decorative ? true : undefined}
       aria-label={decorative ? undefined : title}
-      className={`boil shrink-0 ${motion ? '' : ''}`}
+      className="boil shrink-0"
     >
       {!decorative && <title>{title}</title>}
       <defs>

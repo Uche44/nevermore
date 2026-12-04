@@ -5,7 +5,7 @@ inclusion: always
 
 ```
 nevermore/
-├── design/                 # approved mockups + DESIGN.md (reference only, never imported)
+├── design/                 # local-only reference mockups + DESIGN.md (gitignored, never imported)
 ├── .kiro/                  # steering, specs, hooks, agents, settings/mcp.json (always committed)
 ├── frontend/
 │   ├── src/{components,pages,three,audio,lib,styles}

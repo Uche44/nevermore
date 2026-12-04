@@ -5,7 +5,7 @@ import { ghostsInHouse, ghostsInRoom, getLayout, roomWidth, type HouseLayout } f
 import { SCARE_DURATION_MS, shouldScare } from '../../lib/jumpScare'
 import { describeView, EMPTY_ROOM } from '../../lib/roomDescription'
 import type { Property, Temperament } from '../../lib/schemas'
-import { useCanUse3D } from '../../lib/useCanUse3D'
+import { useCanUse3D } from '../useCanUse3D'
 import type { HouseView, ScareEvent } from '../../three/interior/HouseScene'
 import { Button } from '../Button'
 import { HouseIllustration, isHouseId } from '../HouseIllustration'

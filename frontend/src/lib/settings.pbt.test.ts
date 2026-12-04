@@ -23,9 +23,9 @@ describe('settings properties', () => {
       ),
     )
   })
-  it('Faint of Heart never plays heartbeat, giggle, drip, whisper, footsteps, knock or sting', () => {
+  it('Faint of Heart never plays heartbeat, giggle, drip, whisper, footsteps, knock, sting or whoosh', () => {
     fc.assert(
-      fc.property(settingsArb, fc.constantFrom('heartbeat', 'giggle', 'drip', 'whisper', 'footsteps', 'knock', 'sting'), (s, n) =>
+      fc.property(settingsArb, fc.constantFrom('heartbeat', 'giggle', 'drip', 'whisper', 'footsteps', 'knock', 'sting', 'whoosh'), (s, n) =>
         !s.faint || !soundAllowed(s, n, true),
       ),
     )

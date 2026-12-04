@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import type { FilterParams } from './schemas'
-import { parseFilterParams, serializeFilterParams } from './urlParams'
+import type { FilterParams } from '../lib/schemas'
+import { parseFilterParams, serializeFilterParams } from '../lib/urlParams'
 
 /** Filter state lives in the URL query string. */
 export function useFilterParams(): [FilterParams, (next: FilterParams) => void] {

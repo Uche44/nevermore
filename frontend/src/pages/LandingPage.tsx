@@ -12,7 +12,7 @@ import { useMotionAllowed } from '../components/useMotionAllowed'
 import { SkullMeter } from '../components/SkullMeter'
 import { formatPrice } from '../lib/dates'
 import { PROPERTIES } from '../lib/seed'
-import { useCanUse3D } from '../lib/useCanUse3D'
+import { useCanUse3D } from '../components/useCanUse3D'
 import { sceneState } from '../three/scrollStore'
 
 gsap.registerPlugin(ScrollTrigger)

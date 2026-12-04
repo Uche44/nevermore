@@ -36,10 +36,11 @@ function seededRng(seed: string): () => number {
 }
 
 /**
- * Four to five blood streaks for a card, deterministic for a given seed. Blood runs down from the trim, a bulb swells at
- * the tip, the drop lets go and falls. Lengths are capped so everything stays in the top part of the card art.
+ * Blood streaks for a card, deterministic for a given seed. One streak per scare level, so the blood is a gauge: a scare 5
+ * house bleeds from five lobes, a scare 2 house from two. Blood runs down from the trim, a bulb swells at the tip, the drop
+ * lets go and falls. Lengths are capped so everything stays in the top part of the card art.
  */
-export function bloodRuns(seed: string): BloodRun[] {
+export function bloodRuns(seed: string, count: number): BloodRun[] {
   const rng = seededRng(seed)
   const lobes = [...LOBE_X]
   // Shuffle, then keep the first 4 or 5.
@@ -49,8 +50,8 @@ export function bloodRuns(seed: string): BloodRun[] {
     lobes[i] = lobes[j] as number
     lobes[j] = a
   }
-  const count = 4 + Math.floor(rng() * 2)
-  return lobes.slice(0, count).map((x) => {
+  const n = Number.isFinite(count) ? Math.min(LOBE_X.length, Math.max(0, Math.floor(count))) : 0
+  return lobes.slice(0, n).map((x) => {
     const l0 = 22 + Math.round(rng() * 46)
     return {
       x,

@@ -3,7 +3,7 @@ import { sound } from '../audio/SoundManager'
 import { FilterBar } from '../components/FilterBar'
 import { PropertyCard } from '../components/PropertyCard'
 import { getProperties } from '../lib/data'
-import { useFilterParams } from '../lib/useFilterParams'
+import { useFilterParams } from '../components/useFilterParams'
 
 export function ListingsPage() {
   const [params, setParams] = useFilterParams()
