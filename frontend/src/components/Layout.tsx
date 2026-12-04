@@ -118,6 +118,13 @@ export function Layout() {
           <p className="font-mono text-xs leading-5 text-smoke md:text-right">
             © 1887 to 2026 Nevermore Estates. Not responsible for apparitions, icy drafts, unexplained organ music or missing tenants.
           </p>
+          <p className="font-mono text-xs leading-5 text-smoke md:col-span-2">
+            Whisper sound effect generated with{' '}
+            <a href="https://elevenlabs.io" target="_blank" rel="noreferrer" className="underline decoration-ash underline-offset-4 hover:text-bone">
+              ElevenLabs (elevenlabs.io)
+            </a>
+            .
+          </p>
         </div>
       </footer>
     </>
